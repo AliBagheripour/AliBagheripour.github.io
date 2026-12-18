@@ -8,7 +8,7 @@
 <meta name="claude:search" content="An academic portfolio site for a chemical engineer working on computational fluid dynamics, in a dark navy and gold style with light content panels. It opens with a real-time 3D particle flow past a cylinder, then a live lattice-Boltzmann solver band, a single-droplet drying model, a simulation workflow, projects with scientific animated renders, an interactive digital-twin dashboard, writing, education and contact. Bilingual English and Persian, like a researcher's homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Nunito+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--frame:light-dark(#e8ecf3,#121826);--fink:light-dark(#121826,#e9edf5);--fmut:light-dark(#4d5668,#a9b1c2);--fline:light-dark(#cfd5e1,#263047);--navy:#050b1a;--navy2:#08122a;--gold:#c9a04e;--glow:#f2c86b;--blue:#2f5be0;--lblue:#7b9dff;--panel:#f5f7fb;--ink:#121826;--mut:#566074;--line:#dfe3ec}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -80,6 +80,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 6-8"/></symbol>
 </svg>
 
@@ -104,27 +110,28 @@ html[lang=fa] .logo b{font-family:Vazirmatn,sans-serif}
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#home">
+      <a class="logo" href="#/">
         <span class="badge"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 22c10-14 26-18 40-12" stroke="#5b86ff" stroke-width="1.8" fill="none"/><text x="22" y="21" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="#fff">AB</text></svg></span>
-        <span><b><span lang="en">Ali Bagheripour</span><span lang="fa">علی باقری‌پور</span></b><small><span lang="en">ACADEMIC PORTFOLIO</span><span lang="fa">پرونده علمی</span></small></span>
+        <span><b><span lang="en">Ali Bagheripour</span></b><small><span lang="en">ACADEMIC PORTFOLIO</span></small></span>
       </a>
       <div class="tools">
-        <button type="button" id="openSearch" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg><span class="lbl"><span lang="en">Search</span><span lang="fa">جست‌وجو</span></span></button>
+        <button type="button" id="openSearch" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg><span class="lbl"><span lang="en">Search</span></span></button>
         <select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
-        <a class="cvtop" href="Ali_Bagheripour_CV.pdf" download><svg class="ic"><use href="#i-dl"/></svg><span class="lbl"><span lang="en">CV</span><span lang="fa">رزومه</span></span></a>
-        <button type="button" id="lang" aria-label="Switch language"><span lang="en">فارسی</span><span lang="fa">English</span></button>
+        <a class="cvtop" href="Ali_Bagheripour_CV.pdf" download><svg class="ic"><use href="#i-dl"/></svg><span class="lbl"><span lang="en">CV</span></span></a>
+        
       </div>
     </div>
     <nav class="menu" aria-label="Sections">
-      <a href="#home" class="on"><span lang="en">Home</span><span lang="fa">خانه</span></a>
-      <a href="#overview"><span lang="en">About</span><span lang="fa">درباره من</span></a>
-      <a href="#research"><span lang="en">Research</span><span lang="fa">پژوهش</span></a>
-      <a href="#projects"><span lang="en">Projects</span><span lang="fa">پروژه‌ها</span></a>
-      <a href="#experience"><span lang="en">Experience</span><span lang="fa">سوابق</span></a>
-      <a href="#twin"><span lang="en">Digital twin</span><span lang="fa">دوقلوی دیجیتال</span></a>
-      <a href="#writing"><span lang="en">Publications</span><span lang="fa">انتشارات</span></a>
-      <a href="#education"><span lang="en">Skills</span><span lang="fa">مهارت‌ها</span></a>
-      <a href="#contact"><span lang="en">Contact</span><span lang="fa">تماس</span></a>
+      <a href="#/" class="on"><span lang="en">Home</span></a>
+      <a href="#/"><span lang="en">About</span></a>
+      <a href="#/research"><span lang="en">Research</span></a>
+      <a href="#/projects"><span lang="en">Projects</span></a>
+      <a href="#/experience"><span lang="en">Experience</span></a>
+      <a href="#/twin"><span lang="en">Digital twin</span></a>
+      <a href="#/publications"><span lang="en">Publications</span></a>
+      <a href="#/skills"><span lang="en">Skills</span></a>
+      <a href="#/resources"><span lang="en">Resources</span></a>
+      <a href="#/contact"><span lang="en">Contact</span></a>
     </nav>
   </div>
 </header>
@@ -144,7 +151,20 @@ html[lang=fa] .logo b{font-family:Vazirmatn,sans-serif}
   <ul id="res"></ul>
 </div></div>
 
+<style>
+.pg-off{display:none!important}
+#crumb{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--fmut);margin:0 0 16px}
+#crumb a{text-decoration:none;color:var(--fmut)}#crumb a:hover{color:var(--fink)}
+#crumb b{color:var(--fink)}
+body.paged main>section.panel:not(#workflow)>.pin{padding-top:clamp(40px,5vw,80px)!important}
+body.paged main>section{margin-top:0!important}
+body.paged main>section+section{margin-top:24px!important}
+body.paged #workflow{margin-top:0!important}
+main.fadein>section:not(.pg-off){animation:pgin .45s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
 <main class="wrap" id="main" style="position:relative;padding-block:24px 0">
+<nav id="crumb" aria-label="Breadcrumb" class="pg-off"><a href="#/"><span lang="en">Home</span></a><span aria-hidden="true">/</span><b id="crumbT"></b></nav>
 <svg id="thread" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible">
   <defs><radialGradient id="dotg"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#f2c86b"/><stop offset="1" stop-color="#f2c86b" stop-opacity="0"/></radialGradient></defs>
   <path id="thGlow" fill="none" stroke="#6e95ff" stroke-opacity=".2" stroke-width="9" stroke-linecap="round"/>
@@ -191,10 +211,10 @@ html[lang=fa] .tag0{letter-spacing:0}
     <div class="prof">
       <img class="ava" alt="Ali Bagheripour" src="data:image/jpeg;base64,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">
       <div>
-        <p class="tag0"><span lang="en">ACADEMIC PORTFOLIO</span><span lang="fa">پرونده علمی</span></p>
-        <h1><span lang="en">Ali Bagheripour</span><span lang="fa">علی باقری‌پور</span></h1>
-        <p class="role"><span lang="en">M.Sc. student in Chemical Engineering — Process Design</span><span lang="fa">دانشجوی کارشناسی ارشد مهندسی شیمی — طراحی فرایند</span></p>
-        <p class="uni"><svg class="ic" style="width:22px;height:22px"><use href="#i-uni"/></svg><span lang="en">University of Tehran · based in Nuremberg, Germany</span><span lang="fa">دانشگاه تهران · ساکن نورنبرگ، آلمان</span></p>
+        <p class="tag0"><span lang="en">ACADEMIC PORTFOLIO</span></p>
+        <h1><span lang="en">Ali Bagheripour</span></h1>
+        <p class="role"><span lang="en">M.Sc. student in Chemical Engineering — Process Design</span></p>
+        <p class="uni"><svg class="ic" style="width:22px;height:22px"><use href="#i-uni"/></svg><span lang="en">University of Tehran · based in Nuremberg, Germany</span></p>
         <div class="soc">
           <a href="mailto:alibagheripour@ut.ac.ir" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
           <a href="https://github.com/AliBagheripour" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic"><use href="#i-gh"/></svg></a>
@@ -202,20 +222,20 @@ html[lang=fa] .tag0{letter-spacing:0}
         </div>
       </div>
     </div>
-    <p class="bio"><span lang="en">I combine experimental research on selective adsorbents and gas sensors for breath-based health diagnostics with CFD of reacting and multiphase flows in ANSYS Fluent and OpenFOAM: Euler–Lagrange and CFD–DEM, reaction kinetics in compiled UDFs, population balances and dynamic meshes. I am looking for a fully funded PhD position in CFD, ideally combined with machine learning or digital twins.</span><span lang="fa">پژوهش تجربی روی جاذب‌های انتخاب‌پذیر و حسگرهای گازی برای تشخیص سلامت از طریق تنفس را با شبیه‌سازی CFD جریان‌های واکنشی و چندفازی در ANSYS Fluent و OpenFOAM ترکیب می‌کنم: اویلری–لاگرانژی و CFD–DEM، سینتیک واکنش با UDFهای کامپایل‌شده، موازنه جمعیت و مش دینامیک. در جست‌وجوی موقعیت دکتری با بورسیه کامل در زمینه CFD هستم، ترجیحاً همراه با یادگیری ماشین یا دوقلوی دیجیتال.</span></p>
+    <p class="bio"><span lang="en">I combine experimental research on selective adsorbents and gas sensors for breath-based health diagnostics with CFD of reacting and multiphase flows in ANSYS Fluent and OpenFOAM: Euler–Lagrange and CFD–DEM, reaction kinetics in compiled UDFs, population balances and dynamic meshes. I am looking for a fully funded PhD position in CFD, ideally combined with machine learning or digital twins.</span></p>
     <div class="hchips">
-      <span><svg class="ic"><use href="#i-wave"/></svg><span lang="en">Multiphase CFD</span><span lang="fa">CFD چندفازی</span></span>
-      <span><svg class="ic"><use href="#i-flame"/></svg><span lang="en">Reacting flow</span><span lang="fa">جریان واکنشی</span></span>
-      <span><svg class="ic"><use href="#i-flask"/></svg><span lang="en">Adsorbents &amp; sensors</span><span lang="fa">جاذب و حسگر</span></span>
-      <span><svg class="ic"><use href="#i-twin"/></svg><span lang="en">ML &amp; digital twins</span><span lang="fa">یادگیری ماشین و دوقلوی دیجیتال</span></span>
+      <span><svg class="ic"><use href="#i-wave"/></svg><span lang="en">Multiphase CFD</span></span>
+      <span><svg class="ic"><use href="#i-flame"/></svg><span lang="en">Reacting flow</span></span>
+      <span><svg class="ic"><use href="#i-flask"/></svg><span lang="en">Adsorbents &amp; sensors</span></span>
+      <span><svg class="ic"><use href="#i-twin"/></svg><span lang="en">ML &amp; digital twins</span></span>
     </div>
     <div class="hbtns">
-      <a class="btn white" href="Ali_Bagheripour_CV.pdf" download><svg class="ic"><use href="#i-dl"/></svg><span lang="en">Download CV</span><span lang="fa">دانلود رزومه</span></a>
-      <a class="btn" href="#projects"><svg class="ic"><use href="#i-doc"/></svg><span lang="en">View Projects</span><span lang="fa">مشاهده پروژه‌ها</span></a>
-      <a class="btn" href="#contact"><svg class="ic"><use href="#i-mail"/></svg><span lang="en">Contact</span><span lang="fa">تماس</span></a>
+      <a class="btn white" href="Ali_Bagheripour_CV.pdf" download><svg class="ic"><use href="#i-dl"/></svg><span lang="en">Download CV</span></a>
+      <a class="btn" href="#/projects"><svg class="ic"><use href="#i-doc"/></svg><span lang="en">View Projects</span></a>
+      <a class="btn" href="#/contact"><svg class="ic"><use href="#i-mail"/></svg><span lang="en">Contact</span></a>
     </div>
   </div>
-  <div class="hcap"><span lang="en">Real-time particle advection past a cylinder with a modelled vortex street. Drag to orbit.</span><span lang="fa">انتقال ذرات در جریان اطراف استوانه با مدل خیابان گردابه‌ای، به‌صورت بلادرنگ. برای چرخاندن دید بکشید.</span><div class="hcolor"><span lang="en">freestream by speed · dye from the cylinder in gold</span><span lang="fa">جریان آزاد بر اساس سرعت · رنگ‌دانه آزادشده از استوانه طلایی</span><i></i></div></div>
+  <div class="hcap"><span lang="en">Real-time particle advection past a cylinder with a modelled vortex street. Drag to orbit.</span><div class="hcolor"><span lang="en">freestream by speed · dye from the cylinder in gold</span><i></i></div></div>
   <svg class="arcs" viewBox="0 0 1500 110" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#f2c86b" stop-opacity="0"/><stop offset=".35" stop-color="#f2c86b"/><stop offset=".7" stop-color="#ffe2a0"/><stop offset="1" stop-color="#f2c86b" stop-opacity=".1"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="4"/></filter></defs>
     <path d="M0 110 C 320 30, 650 20, 920 60 S 1340 70, 1500 18" stroke="#f2c86b" stroke-width="7" fill="none" opacity=".35" filter="url(#blur)"/>
@@ -253,31 +273,31 @@ html[dir=rtl] #flow{transform:scaleX(-1)}
   <canvas id="flow" aria-label="Live lattice-Boltzmann flow through a staggered tube bank, coloured by vorticity"></canvas>
   <div class="ovin">
     <div>
-      <p class="big"><span lang="en">I study how fluids, particles and reactions interact inside process equipment, with simulations that are checked against experiments before they are trusted.</span><span lang="fa">برهم‌کنش سیال، ذرات و واکنش درون تجهیزات فرایندی را با شبیه‌سازی‌هایی بررسی می‌کنم که پیش از اعتماد، با آزمایش سنجیده می‌شوند.</span></p>
-      <a class="btn pill" href="#research"><span lang="en">Explore Research</span><span lang="fa">مشاهده پژوهش‌ها</span> <span aria-hidden="true">→</span></a>
+      <p class="big"><span lang="en">I study how fluids, particles and reactions interact inside process equipment, with simulations that are checked against experiments before they are trusted.</span></p>
+      <a class="btn pill" href="#/research"><span lang="en">Explore Research</span> <span aria-hidden="true">→</span></a>
       <div class="ovbar">
-        <button type="button" id="fVort" aria-pressed="true"><span lang="en">Vorticity</span><span lang="fa">ورتیسیته</span></button>
-        <button type="button" id="fSpeed" aria-pressed="false"><span lang="en">Speed</span><span lang="fa">سرعت</span></button>
-        <button type="button" id="fPause"><span lang="en">Pause</span><span lang="fa">توقف</span></button>
+        <button type="button" id="fVort" aria-pressed="true"><span lang="en">Vorticity</span></button>
+        <button type="button" id="fSpeed" aria-pressed="false"><span lang="en">Speed</span></button>
+        <button type="button" id="fPause"><span lang="en">Pause</span></button>
       </div>
-      <p class="ovcap"><span lang="en">Background: a live lattice-Boltzmann solver (D2Q9) computing flow through a staggered tube bank in your browser. Drag a tube to move it.</span><span lang="fa">پس‌زمینه: حل‌گر زنده شبکه بولتزمن (D2Q9) که جریان عبوری از دسته‌لوله‌های زیگزاگ را در مرورگر شما حل می‌کند. برای جابه‌جایی هر لوله، آن را بکشید.</span></p>
+      <p class="ovcap"><span lang="en">Background: a live lattice-Boltzmann solver (D2Q9) computing flow through a staggered tube bank in your browser. Drag a tube to move it.</span></p>
     </div>
     <div class="ovside">
       <div class="ocard">
-        <h3><span lang="en">Interests</span><span lang="fa">علایق پژوهشی</span></h3>
+        <h3><span lang="en">Interests</span></h3>
         <ul class="ovlist">
-          <li><svg class="ic"><use href="#i-wave"/></svg><span lang="en">Computational fluid dynamics</span><span lang="fa">دینامیک سیالات محاسباتی</span></li>
-          <li><svg class="ic"><use href="#i-drop"/></svg><span lang="en">Multiphase &amp; particle flows</span><span lang="fa">جریان‌های چندفازی و ذره‌ای</span></li>
-          <li><svg class="ic"><use href="#i-flame"/></svg><span lang="en">Reaction engineering &amp; safety</span><span lang="fa">مهندسی واکنش و ایمنی</span></li>
-          <li><svg class="ic"><use href="#i-flask"/></svg><span lang="en">Adsorbents &amp; gas sensors for health</span><span lang="fa">جاذب‌ها و حسگرهای گازی برای سلامت</span></li>
-          <li><svg class="ic"><use href="#i-twin"/></svg><span lang="en">Machine learning &amp; digital twins</span><span lang="fa">یادگیری ماشین و دوقلوی دیجیتال</span></li>
+          <li><svg class="ic"><use href="#i-wave"/></svg><span lang="en">Computational fluid dynamics</span></li>
+          <li><svg class="ic"><use href="#i-drop"/></svg><span lang="en">Multiphase &amp; particle flows</span></li>
+          <li><svg class="ic"><use href="#i-flame"/></svg><span lang="en">Reaction engineering &amp; safety</span></li>
+          <li><svg class="ic"><use href="#i-flask"/></svg><span lang="en">Adsorbents &amp; gas sensors for health</span></li>
+          <li><svg class="ic"><use href="#i-twin"/></svg><span lang="en">Machine learning &amp; digital twins</span></li>
         </ul>
       </div>
       <div class="ocard">
-        <h3><span lang="en">Education</span><span lang="fa">تحصیلات</span></h3>
+        <h3><span lang="en">Education</span></h3>
         <ul class="edu">
-          <li><svg class="ic"><use href="#i-cap"/></svg><div><b><span lang="en">M.Sc. Chemical Engineering – Process Design</span><span lang="fa">کارشناسی ارشد مهندسی شیمی – طراحی فرایند</span></b><span><span lang="en">University of Tehran, 2023 – 2027 (expected)</span><span lang="fa">دانشگاه تهران، ۱۴۰۲ تا ۱۴۰۵ (پیش‌بینی)</span></span></div></li>
-          <li><svg class="ic"><use href="#i-cap"/></svg><div><b><span lang="en">B.Sc. Chemical Engineering</span><span lang="fa">کارشناسی مهندسی شیمی</span></b><span><span lang="en">Yazd University, 2019 – 2023 · ranked 1st in class</span><span lang="fa">دانشگاه یزد، ۱۳۹۸ تا ۱۴۰۲ · رتبه اول</span></span></div></li>
+          <li><svg class="ic"><use href="#i-cap"/></svg><div><b><span lang="en">M.Sc. Chemical Engineering – Process Design</span></b><span><span lang="en">University of Tehran, 2023 – 2027 (expected)</span></span></div></li>
+          <li><svg class="ic"><use href="#i-cap"/></svg><div><b><span lang="en">B.Sc. Chemical Engineering</span></b><span><span lang="en">Yazd University, 2019 – 2023 · ranked 1st in class</span></span></div></li>
         </ul>
       </div>
     </div>
@@ -298,17 +318,17 @@ html[dir=rtl] #flow{transform:scaleX(-1)}
 <section id="research" class="panel" data-thread="l">
   <div class="pin grid">
     <div>
-      <p class="eye"><span lang="en">CFD &amp; multiphase modelling</span><span lang="fa">CFD و مدل‌سازی چندفازی</span></p>
-      <h2><span lang="en">From Physics to <em>Engineering Insight</em></span><span lang="fa">از فیزیک تا <em>بینش مهندسی</em></span></h2>
-      <p class="lead"><span lang="en">Each model starts from a published benchmark. I reproduce the reference case first, then add what the real problem needs: particles that dry and react, meshes that move with a rising liquid level, kinetics written in C, and population balances for forming particles.</span><span lang="fa">هر مدل از یک مسئله مرجع منتشرشده شروع می‌شود. ابتدا حالت مرجع را بازتولید می‌کنم و سپس آنچه مسئله واقعی نیاز دارد را اضافه می‌کنم: ذراتی که خشک می‌شوند و واکنش می‌دهند، مش‌هایی که با بالا‌آمدن سطح مایع حرکت می‌کنند، سینتیک نوشته‌شده به زبان C و موازنه جمعیت برای ذرات در حال تشکیل.</span></p>
+      <p class="eye"><span lang="en">CFD &amp; multiphase modelling</span></p>
+      <h2><span lang="en">From Physics to <em>Engineering Insight</em></span></h2>
+      <p class="lead"><span lang="en">Each model starts from a published benchmark. I reproduce the reference case first, then add what the real problem needs: particles that dry and react, meshes that move with a rising liquid level, kinetics written in C, and population balances for forming particles.</span></p>
       <div class="mt"><i>ANSYS Fluent</i><i>OpenFOAM</i><i>Euler–Lagrange / DPM</i><i>CFD–DEM</i><i>RANS · LES</i><i>VOF</i><i>MRF</i><i>Dynamic mesh</i><i>Population balance</i><i>C · UDF</i><i>Python</i></div>
       <div class="rbtns">
-        <a class="btn dark" href="#projects"><span lang="en">See projects</span><span lang="fa">مشاهده پروژه‌ها</span> <span aria-hidden="true">→</span></a>
-        <a class="btn line" href="#twin"><span lang="en">Digital twin demo</span><span lang="fa">نمایش دوقلوی دیجیتال</span></a>
+        <a class="btn dark" href="#/projects"><span lang="en">See projects</span> <span aria-hidden="true">→</span></a>
+        <a class="btn line" href="#/twin"><span lang="en">Digital twin demo</span></a>
       </div>
     </div>
     <figure class="fig" style="margin:0"><canvas id="drop" aria-label="Animated single-droplet drying model: shrinking droplet, crust formation and reaction, with diameter and temperature histories"></canvas>
-      <figcaption><span lang="en">Single-droplet model behind the reactive spray-dryer study: shrinkage, crust formation and in-particle reaction, with the diameter and temperature histories it produces. Schematic rendering.</span><span lang="fa">مدل تک‌قطره در مطالعه خشک‌کن پاششی واکنشی: کوچک‌شدن قطره، تشکیل پوسته و واکنش درون ذره، همراه با تاریخچه قطر و دما. تصویرسازی شماتیک.</span></figcaption></figure>
+      <figcaption><span lang="en">Single-droplet model behind the reactive spray-dryer study: shrinkage, crust formation and in-particle reaction, with the diameter and temperature histories it produces. Schematic rendering.</span></figcaption></figure>
   </div>
 </section>
 
@@ -330,21 +350,21 @@ html[lang=fa] .step h3{font-size:17px}
 </style>
 <section id="workflow" class="panel">
   <div class="pin">
-    <p class="eye"><span lang="en">How I work</span><span lang="fa">روش کار</span></p>
-    <h2><span lang="en">A Validated <em>Simulation Workflow</em></span><span lang="fa">یک روند <em>شبیه‌سازی صحت‌سنجی‌شده</em></span></h2>
+    <p class="eye"><span lang="en">How I work</span></p>
+    <h2><span lang="en">A Validated <em>Simulation Workflow</em></span></h2>
     <div class="steps">
       <svg id="pipe" aria-hidden="true"><line x1="0" y1="1" x2="100%" y2="1" stroke="#c9a04e" stroke-width="1.5" stroke-dasharray="3 6"/><circle id="pulse" cx="0" cy="1" r="5" fill="#f2c86b"/></svg>
-      <div class="step"><svg class="ic"><use href="#i-mesh"/></svg><h3><span lang="en">Geometry &amp; mesh</span><span lang="fa">هندسه و مش</span></h3><p><span lang="en">DesignModeler and SpaceClaim; prism layers, y⁺ and quality checks.</span><span lang="fa">DesignModeler و SpaceClaim؛ لایه‌های منشوری و کنترل y⁺ و کیفیت.</span></p></div>
-      <div class="step"><svg class="ic"><use href="#i-wave"/></svg><h3><span lang="en">Physics</span><span lang="fa">فیزیک</span></h3><p><span lang="en">RANS or LES, DPM, DEM coupling, VOF, MRF and population balance.</span><span lang="fa">RANS یا LES، DPM، کوپل DEM، VOF، MRF و موازنه جمعیت.</span></p></div>
-      <div class="step"><svg class="ic"><use href="#i-code"/></svg><h3><span lang="en">Custom code</span><span lang="fa">کد سفارشی</span></h3><p><span lang="en">Compiled C UDFs: kinetics, source terms, UDS and custom DPM laws.</span><span lang="fa">UDFهای کامپایل‌شده C: سینتیک، جمله‌های چشمه، UDS و قانون DPM سفارشی.</span></p></div>
-      <div class="step"><svg class="ic"><use href="#i-cpu"/></svg><h3><span lang="en">Solve at scale</span><span lang="fa">حل در مقیاس</span></h3><p><span lang="en">Parallel OpenFOAM and Fluent runs on HPC, up to 64 cores.</span><span lang="fa">اجرای موازی OpenFOAM و Fluent روی خوشه پردازشی تا ۶۴ هسته.</span></p></div>
-      <div class="step"><svg class="ic"><use href="#i-check"/></svg><h3><span lang="en">Validate</span><span lang="fa">صحت‌سنجی</span></h3><p><span lang="en">Reproduce a published benchmark; mesh-independence and GCI.</span><span lang="fa">بازتولید مسئله مرجع منتشرشده؛ استقلال از مش و GCI.</span></p></div>
-      <div class="step"><svg class="ic"><use href="#i-chart"/></svg><h3><span lang="en">Insight</span><span lang="fa">بینش</span></h3><p><span lang="en">Parametric studies, design of experiments and operating windows.</span><span lang="fa">مطالعه پارامتری، طراحی آزمایش و پنجره عملیاتی.</span></p></div>
+      <div class="step"><svg class="ic"><use href="#i-mesh"/></svg><h3><span lang="en">Geometry &amp; mesh</span></h3><p><span lang="en">DesignModeler and SpaceClaim; prism layers, y⁺ and quality checks.</span></p></div>
+      <div class="step"><svg class="ic"><use href="#i-wave"/></svg><h3><span lang="en">Physics</span></h3><p><span lang="en">RANS or LES, DPM, DEM coupling, VOF, MRF and population balance.</span></p></div>
+      <div class="step"><svg class="ic"><use href="#i-code"/></svg><h3><span lang="en">Custom code</span></h3><p><span lang="en">Compiled C UDFs: kinetics, source terms, UDS and custom DPM laws.</span></p></div>
+      <div class="step"><svg class="ic"><use href="#i-cpu"/></svg><h3><span lang="en">Solve at scale</span></h3><p><span lang="en">Parallel OpenFOAM and Fluent runs on HPC, up to 64 cores.</span></p></div>
+      <div class="step"><svg class="ic"><use href="#i-check"/></svg><h3><span lang="en">Validate</span></h3><p><span lang="en">Reproduce a published benchmark; mesh-independence and GCI.</span></p></div>
+      <div class="step"><svg class="ic"><use href="#i-chart"/></svg><h3><span lang="en">Insight</span></h3><p><span lang="en">Parametric studies, design of experiments and operating windows.</span></p></div>
     </div>
     <div class="bench">
-      <div><b>Milewska &amp; Molga (2010)</b><span lang="en">Semibatch RC1 reactor: MRF flow field, UDF kinetics, dynamic mesh</span><span lang="fa">راکتور نیمه‌پیوسته RC1: میدان جریان MRF، سینتیک UDF و مش دینامیک</span></div>
-      <div><b>Sun &amp; Garimella (2007)</b><span lang="en">Solidification shrinkage: slab benchmark and cylindrical casting with VOF</span><span lang="fa">انقباض انجمادی: مسئله تیغه و ریخته‌گری استوانه‌ای با VOF</span></div>
-      <div><b>Marchisio et al. (2002)</b><span lang="en">BaSO₄ precipitation kinetics for the CFD–PBM framework</span><span lang="fa">سینتیک رسوب BaSO₄ برای چارچوب CFD–PBM</span></div>
+      <div><b>Milewska &amp; Molga (2010)</b><span lang="en">Semibatch RC1 reactor: MRF flow field, UDF kinetics, dynamic mesh</span></div>
+      <div><b>Sun &amp; Garimella (2007)</b><span lang="en">Solidification shrinkage: slab benchmark and cylindrical casting with VOF</span></div>
+      <div><b>Marchisio et al. (2002)</b><span lang="en">BaSO₄ precipitation kinetics for the CFD–PBM framework</span></div>
     </div>
   </div>
 </section>
@@ -357,55 +377,60 @@ html[lang=fa] .step h3{font-size:17px}
 .plist .yr{font-size:14px;color:var(--gold);font-weight:800}
 .plist p{margin:6px 0 12px;color:var(--mut);max-width:76ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
+.pthumb{display:block;border-radius:12px;transition:transform .25s,box-shadow .25s}
+.pthumb:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--gold)}
+.ptitle{text-decoration:none}.ptitle:hover{color:var(--blue)}
+.pmore{display:inline-block;margin-top:12px;font-weight:800;font-size:14.5px;color:var(--blue);text-decoration:none}
+.pmore:hover{text-decoration:underline}
 .tags i{font-style:normal;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px;background:#e8ecf4}
 @media(max-width:760px){.plist li{grid-template-columns:minmax(0,1fr);gap:14px}.plist canvas{height:200px}}
 </style>
 <section id="projects" class="panel" data-thread="r">
   <div class="pin" style="padding-top:0">
-    <p class="eye"><span lang="en">Projects</span><span lang="fa">پروژه‌ها</span></p>
-    <h2><span lang="en">Simulation <em>Projects</em></span><span lang="fa">پروژه‌های <em>شبیه‌سازی</em></span></h2>
-    <p class="lead"><span lang="en">Each panel is a schematic rendering of the physics in the project.</span><span lang="fa">هر تصویر، نمایشی شماتیک از فیزیک پروژه است.</span></p>
+    <p class="eye"><span lang="en">Projects</span></p>
+    <h2><span lang="en">Simulation <em>Projects</em></span></h2>
+    <p class="lead"><span lang="en">Each panel is a schematic rendering of the physics in the project.</span></p>
     <ul class="plist">
-      <li><canvas data-anim="bed"></canvas><div>
-        <span class="yr"><span lang="en">2026 · completed</span><span lang="fa">۱۴۰۵ · تکمیل‌شده</span></span>
-        <h3><span lang="en">CFD–DEM of pulsed fluidized beds</span><span lang="fa">شبیه‌سازی CFD–DEM بسترهای سیال پالسی</span></h3>
-        <p><span lang="en">Coupled OpenFOAM with the PhasicFlow DEM code to simulate gas–solid fluidized-bed reactors under pulsed gas flow and resolve the motion of individual particles.</span><span lang="fa">کوپل OpenFOAM با کد DEM ‏PhasicFlow برای شبیه‌سازی راکتورهای بستر سیال گاز–جامد با جریان گاز پالسی و حل حرکت تک‌تک ذرات.</span></p>
-        <div class="tags"><i>OpenFOAM</i><i>PhasicFlow</i><i>CFD–DEM</i></div></div></li>
-      <li><canvas data-anim="burn"></canvas><div>
-        <span class="yr"><span lang="en">2026 · completed</span><span lang="fa">۱۴۰۵ · تکمیل‌شده</span></span>
-        <h3><span lang="en">Combustion and afterburning of aluminium particles</span><span lang="fa">احتراق و پس‌سوزی ذرات آلومینیوم</span></h3>
-        <p><span lang="en">Combustion and afterburning of aluminium particles in a chamber, with Lagrangian particle tracking coupled to gas-phase reaction and heat release.</span><span lang="fa">شبیه‌سازی احتراق و پس‌سوزی ذرات آلومینیوم در محفظه، با جفت‌کردن رهگیری لاگرانژی ذرات با واکنش فاز گاز و آزادسازی گرما.</span></p>
-        <div class="tags"><i>ANSYS Fluent</i><i>DPM</i><i lang="en">Combustion</i><i lang="fa">احتراق</i></div></div></li>
-      <li><canvas data-anim="tank"></canvas><div>
-        <span class="yr"><span lang="en">2026 · completed, sparger study ongoing</span><span lang="fa">۱۴۰۵ · تکمیل‌شده، مطالعه اسپارجر در جریان</span></span>
-        <h3><span lang="en">Thermal safety of a semibatch stirred-tank reactor</span><span lang="fa">ایمنی حرارتی راکتور نیمه‌پیوسته همزن‌دار</span></h3>
-        <p><span lang="en">Validation of Milewska &amp; Molga (2010) for an RC1 reactor: MRF hydrodynamics, species and energy as UDS with compiled UDF kinetics, and a dynamic mesh for the rising liquid level during dosing. Follow-on work adds a gas sparger as a full two-phase model.</span><span lang="fa">صحت‌سنجی مقاله Milewska و Molga ‏(2010) برای راکتور RC1: هیدرودینامیک با MRF، گونه‌ها و انرژی به‌صورت UDS با سینتیک UDF کامپایل‌شده و مش دینامیک برای بالا‌آمدن سطح مایع هنگام خوراک‌دهی. در ادامه، اسپارجر گاز به‌صورت مدل کامل دوفازی اضافه می‌شود.</span></p>
-        <div class="tags"><i>MRF</i><i>Dynamic mesh</i><i>UDF</i><i>UDS</i></div></div></li>
-      <li><canvas data-anim="spray"></canvas><div>
-        <span class="yr"><span lang="en">Dec 2026 · research proposal</span><span lang="fa">آذر ۱۴۰۵ · پروپوزال پژوهشی</span></span>
-        <h3><span lang="en">Reactive spray dryer, Euler–Lagrange</span><span lang="fa">خشک‌کن پاششی واکنشی با رویکرد اویلری–لاگرانژی</span></h3>
-        <p><span lang="en">CFD study of a co-current spray dryer in which droplets dry and react inside the particle (KO₂ synthesis): two-stage drying with crust resistance, a multi-reaction network in a custom DPM law, two-way coupling, calibration and a Box–Behnken design.</span><span lang="fa">مطالعه CFD خشک‌کن پاششی هم‌جهت که در آن قطره‌ها خشک می‌شوند و واکنش درون ذره رخ می‌دهد (سنتز KO₂): خشک‌شدن دومرحله‌ای با مقاومت پوسته، شبکه چندواکنشی در قانون DPM سفارشی، جفت‌شدگی دوطرفه، کالیبراسیون و طرح Box–Behnken.</span></p>
-        <div class="tags"><i>Euler–Lagrange</i><i>DPM law</i><i>SST k–ω</i><i>DOE</i></div></div></li>
-      <li><canvas data-anim="pbm"></canvas><div>
-        <span class="yr"><span lang="en">2026 · in progress</span><span lang="fa">۱۴۰۵ · در حال انجام</span></span>
-        <h3><span lang="en">Reaction-driven particle formation (CFD–PBM)</span><span lang="fa">تشکیل ذره ناشی از واکنش (CFD–PBM)</span></h3>
-        <p><span lang="en">2D channel model in which porous solid particles form by reaction and then shrink. Population-balance moments are solved as UDS with compiled UDFs, validated first on BaSO₄ precipitation (Marchisio et al., 2002).</span><span lang="fa">مدل دوبعدی کانال که در آن ذرات جامد متخلخل در اثر واکنش تشکیل و سپس منقبض می‌شوند. گشتاورهای موازنه جمعیت به‌صورت UDS با UDF کامپایل‌شده حل می‌شوند و ابتدا با رسوب BaSO₄ ‏(Marchisio و همکاران، 2002) صحت‌سنجی شده‌اند.</span></p>
-        <div class="tags"><i>PBM</i><i lang="en">Method of moments</i><i lang="fa">روش گشتاورها</i><i>UDF</i></div></div></li>
-      <li><canvas data-anim="solid"></canvas><div>
-        <span class="yr"><span lang="en">2026 · validation</span><span lang="fa">۱۴۰۵ · صحت‌سنجی</span></span>
-        <h3><span lang="en">Solidification shrinkage with VOF</span><span lang="fa">انقباض انجمادی با مدل VOF</span></h3>
-        <p><span lang="en">Reproducing Sun &amp; Garimella (2007): a slab solidification benchmark and casting in a cylindrical mould, combining the solidification–melting model with VOF to capture the shrinkage cavity.</span><span lang="fa">بازتولید مقاله Sun و Garimella ‏(2007): مسئله مرجع انجماد تیغه و ریخته‌گری در قالب استوانه‌ای، با ترکیب مدل انجماد–ذوب و VOF برای پیش‌بینی حفره انقباضی.</span></p>
-        <div class="tags"><i>VOF</i><i lang="en">Solidification</i><i lang="fa">انجماد</i><i>ANSYS Fluent</i></div></div></li>
-      <li><canvas data-anim="cool"></canvas><div>
-        <span class="yr"><span lang="en">2026 · design study</span><span lang="fa">۱۴۰۵ · مطالعه طراحی</span></span>
-        <h3><span lang="en">Stepped-cascade water cooling with fans</span><span lang="fa">خنک‌کاری آب روی سطح پلکانی با فن</span></h3>
-        <p><span lang="en">Cooling 1300 m³/h of water from 40 to 35 °C on an 8 m high, 80 m long stepped, zig-zag inclined surface with fan-driven air, including droplets (DPM) and a drift eliminator.</span><span lang="fa">خنک‌کردن ۱۳۰۰ مترمکعب بر ساعت آب از ۴۰ به ۳۵ درجه سانتی‌گراد روی سطح شیب‌دار پلکانی و زیگزاگ به ارتفاع ۸ و طول ۸۰ متر با هوای فن، همراه با مدل‌سازی قطره‌ها (DPM) و قطره‌گیر.</span></p>
-        <div class="tags"><i>SpaceClaim</i><i>ANSYS Fluent</i><i>DPM</i></div></div></li>
-      <li><canvas data-anim="break"></canvas><div>
-        <span class="yr"><span lang="en">M.Sc. thesis · experimental</span><span lang="fa">پایان‌نامه کارشناسی ارشد · تجربی</span></span>
-        <h3><span lang="en">Fixed-bed breakthrough of breath VOCs</span><span lang="fa">آزمایش شکست بستر ثابت برای ترکیبات آلی فرار تنفس</span></h3>
-        <p><span lang="en">Breakthrough curves for CO₂, H₂O, isoprene and benzene on carbon adsorbents, rGO and Tenax, under dry and humid feeds, with adsorption capacities computed in Python.</span><span lang="fa">منحنی‌های شکست CO₂، H₂O، ایزوپرن و بنزن روی جاذب‌های کربنی، rGO و Tenax با خوراک خشک و مرطوب و محاسبه ظرفیت جذب با Python.</span></p>
-        <div class="tags"><i lang="en">Breakthrough curves</i><i lang="fa">منحنی شکست</i><i lang="en">Adsorption</i><i lang="fa">جذب سطحی</i><i>Python</i></div></div></li>
+      <li><a class="pthumb" href="#/projects/cfd-dem-fluidized-beds" aria-label="Open project"><canvas data-anim="bed"></canvas></a><div>
+        <span class="yr"><span lang="en">2026 · completed</span></span>
+        <h3><a class="ptitle" href="#/projects/cfd-dem-fluidized-beds"><span lang="en">CFD–DEM of pulsed fluidized beds</span></a></h3>
+        <p><span lang="en">Coupled OpenFOAM with the PhasicFlow DEM code to simulate gas–solid fluidized-bed reactors under pulsed gas flow and resolve the motion of individual particles.</span></p>
+        <div class="tags"><i>OpenFOAM</i><i>PhasicFlow</i><i>CFD–DEM</i></div><a class="pmore" href="#/projects/cfd-dem-fluidized-beds">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/aluminium-combustion" aria-label="Open project"><canvas data-anim="burn"></canvas></a><div>
+        <span class="yr"><span lang="en">2026 · completed</span></span>
+        <h3><a class="ptitle" href="#/projects/aluminium-combustion"><span lang="en">Combustion and afterburning of aluminium particles</span></a></h3>
+        <p><span lang="en">Combustion and afterburning of aluminium particles in a chamber, with Lagrangian particle tracking coupled to gas-phase reaction and heat release.</span></p>
+        <div class="tags"><i>ANSYS Fluent</i><i>DPM</i><i lang="en">Combustion</i></div><a class="pmore" href="#/projects/aluminium-combustion">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/stirred-tank-thermal-safety" aria-label="Open project"><canvas data-anim="tank"></canvas></a><div>
+        <span class="yr"><span lang="en">2026 · completed, sparger study ongoing</span></span>
+        <h3><a class="ptitle" href="#/projects/stirred-tank-thermal-safety"><span lang="en">Thermal safety of a semibatch stirred-tank reactor</span></a></h3>
+        <p><span lang="en">Validation of Milewska &amp; Molga (2010) for an RC1 reactor: MRF hydrodynamics, species and energy as UDS with compiled UDF kinetics, and a dynamic mesh for the rising liquid level during dosing. Follow-on work adds a gas sparger as a full two-phase model.</span></p>
+        <div class="tags"><i>MRF</i><i>Dynamic mesh</i><i>UDF</i><i>UDS</i></div><a class="pmore" href="#/projects/stirred-tank-thermal-safety">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/reactive-spray-dryer" aria-label="Open project"><canvas data-anim="spray"></canvas></a><div>
+        <span class="yr"><span lang="en">Dec 2026 · research proposal</span></span>
+        <h3><a class="ptitle" href="#/projects/reactive-spray-dryer"><span lang="en">Reactive spray dryer, Euler–Lagrange</span></a></h3>
+        <p><span lang="en">CFD study of a co-current spray dryer in which droplets dry and react inside the particle (KO₂ synthesis): two-stage drying with crust resistance, a multi-reaction network in a custom DPM law, two-way coupling, calibration and a Box–Behnken design.</span></p>
+        <div class="tags"><i>Euler–Lagrange</i><i>DPM law</i><i>SST k–ω</i><i>DOE</i></div><a class="pmore" href="#/projects/reactive-spray-dryer">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/particle-formation-pbm" aria-label="Open project"><canvas data-anim="pbm"></canvas></a><div>
+        <span class="yr"><span lang="en">2026 · in progress</span></span>
+        <h3><a class="ptitle" href="#/projects/particle-formation-pbm"><span lang="en">Reaction-driven particle formation (CFD–PBM)</span></a></h3>
+        <p><span lang="en">2D channel model in which porous solid particles form by reaction and then shrink. Population-balance moments are solved as UDS with compiled UDFs, validated first on BaSO₄ precipitation (Marchisio et al., 2002).</span></p>
+        <div class="tags"><i>PBM</i><i lang="en">Method of moments</i><i>UDF</i></div><a class="pmore" href="#/projects/particle-formation-pbm">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/solidification-shrinkage" aria-label="Open project"><canvas data-anim="solid"></canvas></a><div>
+        <span class="yr"><span lang="en">2026 · validation</span></span>
+        <h3><a class="ptitle" href="#/projects/solidification-shrinkage"><span lang="en">Solidification shrinkage with VOF</span></a></h3>
+        <p><span lang="en">Reproducing Sun &amp; Garimella (2007): a slab solidification benchmark and casting in a cylindrical mould, combining the solidification–melting model with VOF to capture the shrinkage cavity.</span></p>
+        <div class="tags"><i>VOF</i><i lang="en">Solidification</i><i>ANSYS Fluent</i></div><a class="pmore" href="#/projects/solidification-shrinkage">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/cascade-water-cooling" aria-label="Open project"><canvas data-anim="cool"></canvas></a><div>
+        <span class="yr"><span lang="en">2026 · design study</span></span>
+        <h3><a class="ptitle" href="#/projects/cascade-water-cooling"><span lang="en">Stepped-cascade water cooling with fans</span></a></h3>
+        <p><span lang="en">Cooling 1300 m³/h of water from 40 to 35 °C on an 8 m high, 80 m long stepped, zig-zag inclined surface with fan-driven air, including droplets (DPM) and a drift eliminator.</span></p>
+        <div class="tags"><i>SpaceClaim</i><i>ANSYS Fluent</i><i>DPM</i></div><a class="pmore" href="#/projects/cascade-water-cooling">View project details →</a></div></li>
+      <li><a class="pthumb" href="#/projects/breath-voc-adsorption" aria-label="Open project"><canvas data-anim="break"></canvas></a><div>
+        <span class="yr"><span lang="en">M.Sc. thesis · experimental</span></span>
+        <h3><a class="ptitle" href="#/projects/breath-voc-adsorption"><span lang="en">Fixed-bed breakthrough of breath VOCs</span></a></h3>
+        <p><span lang="en">Breakthrough curves for CO₂, H₂O, isoprene and benzene on carbon adsorbents, rGO and Tenax, under dry and humid feeds, with adsorption capacities computed in Python.</span></p>
+        <div class="tags"><i lang="en">Breakthrough curves</i><i lang="en">Adsorption</i><i>Python</i></div><a class="pmore" href="#/projects/breath-voc-adsorption">View project details →</a></div></li>
     </ul>
   </div>
 </section>
@@ -414,25 +439,25 @@ html[lang=fa] .step h3{font-size:17px}
 <section id="experience" class="panel" data-thread="l">
   <div class="pin cols" style="padding-top:0">
     <div>
-      <p class="eye"><span lang="en">Experience</span><span lang="fa">سوابق</span></p>
-      <h2><span lang="en">Research &amp; <em>Teaching</em></span><span lang="fa">پژوهش و <em>آموزش</em></span></h2>
+      <p class="eye"><span lang="en">Experience</span></p>
+      <h2><span lang="en">Research &amp; <em>Teaching</em></span></h2>
       <div class="tl">
         <div class="row"><div class="when">2023–</div><div>
-          <h3><span lang="en">M.Sc. Researcher</span><span lang="fa">پژوهشگر کارشناسی ارشد</span></h3>
-          <p><span lang="en">Catalysis and Nanostructured Materials Laboratory, University of Tehran · supervisors: Prof. Abbas Ali Khodadadi and Prof. Yadollah Mortazavi. Synthesis and modification of carbon-based adsorbents, fixed-bed breakthrough and temperature-programmed desorption of CO₂, water and breath VOCs, and characterization with FTIR, GC, DRS and DLS.</span><span lang="fa">آزمایشگاه کاتالیست و مواد نانوساختار، دانشگاه تهران · استادان راهنما: دکتر عباسعلی خدادادی و دکتر یدالله مرتضوی. ساخت و اصلاح جاذب‌های کربنی، آزمایش شکست بستر ثابت و واجذب برنامه‌ریزی‌شده دمایی برای CO₂، آب و ترکیبات آلی فرار تنفس، و شناسایی با FTIR، GC، DRS و DLS.</span></p></div></div>
+          <h3><span lang="en">M.Sc. Researcher</span></h3>
+          <p><span lang="en">Catalysis and Nanostructured Materials Laboratory, University of Tehran · supervisors: Prof. Abbas Ali Khodadadi and Prof. Yadollah Mortazavi. Synthesis and modification of carbon-based adsorbents, fixed-bed breakthrough and temperature-programmed desorption of CO₂, water and breath VOCs, and characterization with FTIR, GC, DRS and DLS.</span></p></div></div>
         <div class="row"><div class="when">2025–</div><div>
-          <h3><span lang="en">CFD &amp; Machine Learning Projects</span><span lang="fa">پروژه‌های CFD و یادگیری ماشین</span></h3>
-          <p><span lang="en">Independent simulation projects in ANSYS Fluent and OpenFOAM: reacting stirred-tank reactors with UDFs, CFD–DEM of fluidized beds on HPC, particle combustion, solidification and population-balance modelling.</span><span lang="fa">پروژه‌های مستقل شبیه‌سازی در ANSYS Fluent و OpenFOAM: راکتورهای همزن‌دار واکنشی با UDF، شبیه‌سازی CFD–DEM بسترهای سیال روی خوشه پردازشی، احتراق ذرات، انجماد و مدل‌سازی موازنه جمعیت.</span></p></div></div>
+          <h3><span lang="en">CFD &amp; Machine Learning Projects</span></h3>
+          <p><span lang="en">Independent simulation projects in ANSYS Fluent and OpenFOAM: reacting stirred-tank reactors with UDFs, CFD–DEM of fluidized beds on HPC, particle combustion, solidification and population-balance modelling.</span></p></div></div>
         <div class="row"><div class="when">2021–23</div><div>
-          <h3><span lang="en">Teaching Assistant</span><span lang="fa">دستیار آموزشی</span></h3>
-          <p><span lang="en">Undergraduate chemical-engineering courses, Yazd University.</span><span lang="fa">دروس کارشناسی مهندسی شیمی، دانشگاه یزد.</span></p></div></div>
+          <h3><span lang="en">Teaching Assistant</span></h3>
+          <p><span lang="en">Undergraduate chemical-engineering courses, Yazd University.</span></p></div></div>
       </div>
     </div>
     <div>
-      <p class="eye"><span lang="en">Laboratory</span><span lang="fa">آزمایشگاه</span></p>
-      <h2><span lang="en">Hands-on <em>Experimental Work</em></span><span lang="fa">کار <em>تجربی آزمایشگاهی</em></span></h2>
-      <p class="lead"><span lang="en">My M.Sc. thesis develops selective adsorbents that capture trace volatile organic compounds from exhaled breath while rejecting water vapour and CO₂, as a basis for non-invasive disease diagnosis.</span><span lang="fa">پایان‌نامه کارشناسی ارشد من جاذب‌های انتخاب‌پذیری را توسعه می‌دهد که ترکیبات آلی فرار کم‌غلظت را از هوای بازدم جذب و بخار آب و CO₂ را دفع کنند، به‌عنوان پایه‌ای برای تشخیص غیرتهاجمی بیماری.</span></p>
-      <div class="chips" style="margin-top:18px"><i>FTIR</i><i>GC</i><i>DRS</i><i>DLS</i><i lang="en">Fixed-bed breakthrough</i><i lang="fa">شکست بستر ثابت</i><i lang="en">TPD</i><i lang="fa">واجذب دمایی</i><i lang="en">Gas sensors</i><i lang="fa">حسگرهای گازی</i></div>
+      <p class="eye"><span lang="en">Laboratory</span></p>
+      <h2><span lang="en">Hands-on <em>Experimental Work</em></span></h2>
+      <p class="lead"><span lang="en">My M.Sc. thesis develops selective adsorbents that capture trace volatile organic compounds from exhaled breath while rejecting water vapour and CO₂, as a basis for non-invasive disease diagnosis.</span></p>
+      <div class="chips" style="margin-top:18px"><i>FTIR</i><i>GC</i><i>DRS</i><i>DLS</i><i lang="en">Fixed-bed breakthrough</i><i lang="en">TPD</i><i lang="en">Gas sensors</i></div>
     </div>
   </div>
 </section>
@@ -464,33 +489,33 @@ input[type=range]{width:100%;height:40px;accent-color:#f2c86b;font-size:16px}
 </style>
 <section id="twin" data-thread="l">
   <div class="pin">
-    <p class="eye"><span lang="en">Digital twin</span><span lang="fa">دوقلوی دیجیتال</span></p>
-    <h2><span lang="en">A Model That Stays <em>in Step With the Plant</em></span><span lang="fa">مدلی که <em>با فرایند واقعی هم‌گام می‌ماند</em></span></h2>
-    <p class="lead"><span lang="en">A semibatch exothermic reactor with a slowly fouling jacket runs beside its twin. With assimilation on, the twin corrects its state from the noisy temperature sensor, learns the falling heat-transfer coefficient and forecasts the peak temperature before it happens.</span><span lang="fa">یک راکتور نیمه‌پیوسته گرمازا با ژاکتی که به‌تدریج دچار رسوب می‌شود، کنار دوقلوی خود کار می‌کند. با روشن‌کردن هم‌گون‌سازی داده، دوقلو حالت خود را از حسگر دما (با نویز) اصلاح می‌کند، کاهش ضریب انتقال گرما را یاد می‌گیرد و دمای بیشینه را پیش از وقوع پیش‌بینی می‌کند.</span></p>
+    <p class="eye"><span lang="en">Digital twin</span></p>
+    <h2><span lang="en">A Model That Stays <em>in Step With the Plant</em></span></h2>
+    <p class="lead"><span lang="en">A semibatch exothermic reactor with a slowly fouling jacket runs beside its twin. With assimilation on, the twin corrects its state from the noisy temperature sensor, learns the falling heat-transfer coefficient and forecasts the peak temperature before it happens.</span></p>
     <div class="dash">
       <div class="card">
-        <h3><span lang="en">Reactor temperature</span><span lang="fa">دمای راکتور</span></h3>
+        <h3><span lang="en">Reactor temperature</span></h3>
         <canvas id="tChart" aria-label="Measured and twin reactor temperature with forecast band"></canvas>
-        <div class="leg"><span><i style="background:#fff;height:6px;width:6px;border-radius:50%"></i><span lang="en">sensor</span><span lang="fa">حسگر</span></span><span><i style="background:#7b9dff"></i><span lang="en">twin</span><span lang="fa">دوقلو</span></span><span><i style="background:#f2c86b"></i><span lang="en">forecast range</span><span lang="fa">بازه پیش‌بینی</span></span><span><i style="background:#ff8a8a"></i><span lang="en">65 °C limit</span><span lang="fa">حد ۶۵ درجه</span></span></div>
+        <div class="leg"><span><i style="background:#fff;height:6px;width:6px;border-radius:50%"></i><span lang="en">sensor</span></span><span><i style="background:#7b9dff"></i><span lang="en">twin</span></span><span><i style="background:#f2c86b"></i><span lang="en">forecast range</span></span><span><i style="background:#ff8a8a"></i><span lang="en">65 °C limit</span></span></div>
       </div>
       <div class="kpis">
-        <div class="card kpi"><b id="rM">–</b><span lang="en">measured temperature</span><span lang="fa">دمای اندازه‌گیری‌شده</span></div>
-        <div class="card kpi" id="kP"><b id="rP">–</b><span lang="en">forecast peak temperature</span><span lang="fa">پیش‌بینی دمای بیشینه</span></div>
-        <div class="card kpi"><b id="rX">–</b><span lang="en">conversion of A</span><span lang="fa">درصد تبدیل A</span></div>
-        <div class="card"><h3><span lang="en">Jacket UA: twin estimate vs true</span><span lang="fa">UA ژاکت: تخمین دوقلو و مقدار واقعی</span></h3><canvas id="uaChart" aria-label="Twin estimate of heat-transfer coefficient against the true value"></canvas></div>
+        <div class="card kpi"><b id="rM">–</b><span lang="en">measured temperature</span></div>
+        <div class="card kpi" id="kP"><b id="rP">–</b><span lang="en">forecast peak temperature</span></div>
+        <div class="card kpi"><b id="rX">–</b><span lang="en">conversion of A</span></div>
+        <div class="card"><h3><span lang="en">Jacket UA: twin estimate vs true</span></h3><canvas id="uaChart" aria-label="Twin estimate of heat-transfer coefficient against the true value"></canvas></div>
       </div>
     </div>
     <div class="ctl">
-      <label for="tj"><span><span lang="en">Jacket temperature</span><span lang="fa">دمای ژاکت</span>: <output id="tjo">35 °C</output></span><input id="tj" type="range" min="25" max="50" step="1" value="35"></label>
-      <label for="fd"><span><span lang="en">Dosing rate of B</span><span lang="fa">نرخ خوراک‌دهی B</span>: <output id="fdo">4 mmol/s</output></span><input id="fd" type="range" min="2" max="12" step="1" value="4"></label>
+      <label for="tj"><span><span lang="en">Jacket temperature</span>: <output id="tjo">35 °C</output></span><input id="tj" type="range" min="25" max="50" step="1" value="35"></label>
+      <label for="fd"><span><span lang="en">Dosing rate of B</span>: <output id="fdo">4 mmol/s</output></span><input id="fd" type="range" min="2" max="12" step="1" value="4"></label>
       <div class="tb">
-        <button type="button" id="tAs" aria-pressed="true"><span lang="en">Assimilation on</span><span lang="fa">هم‌گون‌سازی روشن</span></button>
-        <button type="button" id="tRun"><span lang="en">Pause</span><span lang="fa">توقف</span></button>
-        <button type="button" id="tReset"><span lang="en">Restart batch</span><span lang="fa">شروع دوباره</span></button>
+        <button type="button" id="tAs" aria-pressed="true"><span lang="en">Assimilation on</span></button>
+        <button type="button" id="tRun"><span lang="en">Pause</span></button>
+        <button type="button" id="tReset"><span lang="en">Restart batch</span></button>
       </div>
     </div>
     <p id="warn" aria-live="polite"></p>
-    <p class="small"><span lang="en">Concept demonstration with synthetic data: A + B → C with Arrhenius kinetics and an energy balance whose jacket UA falls from 15 to 10 W/K.</span><span lang="fa">نمایش مفهومی با داده ساختگی: واکنش A + B → C با سینتیک آرنیوس و موازنه انرژی با ژاکتی که UA آن از ۱۵ به ۱۰ وات بر کلوین کاهش می‌یابد.</span></p>
+    <p class="small"><span lang="en">Concept demonstration with synthetic data: A + B → C with Arrhenius kinetics and an energy balance whose jacket UA falls from 15 to 10 W/K.</span></p>
   </div>
 </section>
 
@@ -508,25 +533,25 @@ input[type=range]{width:100%;height:40px;accent-color:#f2c86b;font-size:16px}
 </style>
 <section id="writing" class="panel" data-thread="r" style="margin-top:24px">
   <div class="pin">
-    <p class="eye"><span lang="en">Publications &amp; research directions</span><span lang="fa">انتشارات و مسیرهای پژوهشی</span></p>
-    <h2><span lang="en">Current <em>Work</em></span><span lang="fa">کارهای <em>جاری</em></span></h2>
+    <p class="eye"><span lang="en">Publications &amp; research directions</span></p>
+    <h2><span lang="en">Current <em>Work</em></span></h2>
     <ol class="pubs">
       <li><div>
         <h3>Machine Learning-Assisted Catalyst Design and Performance Prediction for CO₂ Hydrogenation to Methanol</h3>
-        <p><span lang="en">Review article on machine-learning models for screening catalysts and predicting their performance in converting CO₂ to methanol.</span><span lang="fa">مقاله مروری درباره مدل‌های یادگیری ماشین برای غربالگری کاتالیست‌ها و پیش‌بینی عملکرد آن‌ها در تبدیل CO₂ به متانول.</span></p>
-      </div><span class="st"><span lang="en">Review · in preparation</span><span lang="fa">مقاله مروری · در حال نگارش</span></span></li>
+        <p><span lang="en">Review article on machine-learning models for screening catalysts and predicting their performance in converting CO₂ to methanol.</span></p>
+      </div><span class="st"><span lang="en">Review · in preparation</span></span></li>
       <li><div>
-        <h3><span lang="en">Selective adsorbent for separation and determination of distribution of VOC homologues in patient's breath</span><span lang="fa">جاذب انتخاب‌پذیر برای جداسازی و تعیین توزیع همولوگ‌های ترکیبات آلی فرار در تنفس بیمار</span></h3>
-        <p><span lang="en">M.Sc. thesis, University of Tehran. Supervisors: Prof. Abbas Ali Khodadadi and Prof. Yadollah Mortazavi.</span><span lang="fa">پایان‌نامه کارشناسی ارشد، دانشگاه تهران. استادان راهنما: دکتر عباسعلی خدادادی و دکتر یدالله مرتضوی.</span></p>
-      </div><span class="st"><span lang="en">M.Sc. thesis · 2027</span><span lang="fa">پایان‌نامه · ۱۴۰۵</span></span></li>
+        <h3><span lang="en">Selective adsorbent for separation and determination of distribution of VOC homologues in patient's breath</span></h3>
+        <p><span lang="en">M.Sc. thesis, University of Tehran. Supervisors: Prof. Abbas Ali Khodadadi and Prof. Yadollah Mortazavi.</span></p>
+      </div><span class="st"><span lang="en">M.Sc. thesis · 2027</span></span></li>
       <li><div>
-        <h3><span lang="en">Neural-network acceleration of CFD simulations</span><span lang="fa">شتاب‌دهی شبیه‌سازی‌های CFD با شبکه عصبی</span></h3>
-        <p><span lang="en">Research paper on data-driven surrogates that speed up a validated CFD model.</span><span lang="fa">مقاله پژوهشی درباره مدل‌های جایگزین داده‌محور برای سریع‌تر کردن یک مدل CFD صحت‌سنجی‌شده.</span></p>
-      </div><span class="st"><span lang="en">Paper · in preparation</span><span lang="fa">مقاله · در حال آماده‌سازی</span></span></li>
+        <h3><span lang="en">Neural-network acceleration of CFD simulations</span></h3>
+        <p><span lang="en">Research paper on data-driven surrogates that speed up a validated CFD model.</span></p>
+      </div><span class="st"><span lang="en">Paper · in preparation</span></span></li>
     </ol>
     <div class="dirs">
-      <div><h3><span lang="en">Machine learning for CFD</span><span lang="fa">یادگیری ماشین برای CFD</span></h3><p><span lang="en">Neural-network surrogates that keep the physics of a validated CFD model while making parametric studies fast enough for design.</span><span lang="fa">مدل‌های جایگزین شبکه عصبی که فیزیک یک مدل CFD صحت‌سنجی‌شده را حفظ می‌کنند و مطالعات پارامتری را برای طراحی به اندازه کافی سریع می‌کنند.</span></p></div>
-      <div><h3><span lang="en">Digital twins of reactors</span><span lang="fa">دوقلوی دیجیتال راکتورها</span></h3><p><span lang="en">Reduced models fed by plant data for monitoring, thermal-safety forecasting and control of multiphase reactors.</span><span lang="fa">مدل‌های کاهش‌یافته‌ای که با داده فرایند تغذیه می‌شوند، برای پایش، پیش‌بینی ایمنی حرارتی و کنترل راکتورهای چندفازی.</span></p></div>
+      <div><h3><span lang="en">Machine learning for CFD</span></h3><p><span lang="en">Neural-network surrogates that keep the physics of a validated CFD model while making parametric studies fast enough for design.</span></p></div>
+      <div><h3><span lang="en">Digital twins of reactors</span></h3><p><span lang="en">Reduced models fed by plant data for monitoring, thermal-safety forecasting and control of multiphase reactors.</span></p></div>
     </div>
   </div>
 </section>
@@ -546,23 +571,142 @@ input[type=range]{width:100%;height:40px;accent-color:#f2c86b;font-size:16px}
 <section id="education" class="panel" data-thread="l">
   <div class="pin cols" style="padding-top:0">
     <div>
-      <p class="eye"><span lang="en">Skills</span><span lang="fa">مهارت‌ها</span></p>
-      <h2><span lang="en">Tools &amp; <em>Methods</em></span><span lang="fa">ابزارها و <em>روش‌ها</em></span></h2>
-      <p class="lead"><span lang="en">From geometry and mesh to compiled UDFs and parallel runs on HPC, and from adsorbent synthesis to breakthrough experiments and data analysis in Python.</span><span lang="fa">از هندسه و مش تا UDFهای کامپایل‌شده و اجرای موازی روی خوشه پردازشی، و از ساخت جاذب تا آزمایش شکست و تحلیل داده با Python.</span></p>
-      <a class="btn dark" href="Ali_Bagheripour_CV.pdf" download style="margin-top:10px"><svg class="ic"><use href="#i-dl"/></svg><span lang="en">Download full CV</span><span lang="fa">دانلود رزومه کامل</span></a>
+      <p class="eye"><span lang="en">Skills</span></p>
+      <h2><span lang="en">Tools &amp; <em>Methods</em></span></h2>
+      <p class="lead"><span lang="en">From geometry and mesh to compiled UDFs and parallel runs on HPC, and from adsorbent synthesis to breakthrough experiments and data analysis in Python.</span></p>
+      <a class="btn dark" href="Ali_Bagheripour_CV.pdf" download style="margin-top:10px"><svg class="ic"><use href="#i-dl"/></svg><span lang="en">Download full CV</span></a>
     </div>
     <div id="skills">
       <div class="sk">
-        <div><h3><span lang="en">CFD software</span><span lang="fa">نرم‌افزارهای CFD</span></h3><div class="chips"><i>ANSYS Fluent</i><i>OpenFOAM</i><i>ANSYS Workbench</i><i>DesignModeler</i><i>SpaceClaim</i><i>PhasicFlow</i></div></div>
-        <div><h3><span lang="en">Models and methods</span><span lang="fa">مدل‌ها و روش‌ها</span></h3><div class="chips"><i>Euler–Lagrange / DPM</i><i>CFD–DEM</i><i>RANS (k–ε, SST k–ω)</i><i>LES</i><i>VOF</i><i>MRF</i><i>Dynamic mesh</i><i>Population balance</i><i>Solidification–melting</i><i>Species transport and reaction</i></div></div>
-        <div><h3><span lang="en">Programming and computing</span><span lang="fa">برنامه‌نویسی و محاسبات</span></h3><div class="chips"><i>C · Fluent UDFs</i><i>Python (NumPy, pandas, SciPy, Matplotlib, scikit-learn)</i><i>Machine learning</i><i>HPC · Simorgh cluster</i></div></div>
-        <div><h3><span lang="en">Laboratory</span><span lang="fa">آزمایشگاهی</span></h3><div class="chips"><i>FTIR</i><i>GC</i><i>DRS</i><i>DLS</i><i>Fixed-bed breakthrough</i><i>Adsorption–desorption</i><i>Gas sensors</i></div></div>
-        <div><h3><span lang="en">Languages</span><span lang="fa">زبان‌ها</span></h3><div class="chips"><i><span lang="en">Persian (native)</span><span lang="fa">فارسی (زبان مادری)</span></i><i><span lang="en">English</span><span lang="fa">انگلیسی</span></i></div></div>
+        <div><h3><span lang="en">CFD software</span></h3><div class="chips"><i>ANSYS Fluent</i><i>OpenFOAM</i><i>ANSYS Workbench</i><i>DesignModeler</i><i>SpaceClaim</i><i>PhasicFlow</i></div></div>
+        <div><h3><span lang="en">Models and methods</span></h3><div class="chips"><i>Euler–Lagrange / DPM</i><i>CFD–DEM</i><i>RANS (k–ε, SST k–ω)</i><i>LES</i><i>VOF</i><i>MRF</i><i>Dynamic mesh</i><i>Population balance</i><i>Solidification–melting</i><i>Species transport and reaction</i></div></div>
+        <div><h3><span lang="en">Programming and computing</span></h3><div class="chips"><i>C · Fluent UDFs</i><i>Python (NumPy, pandas, SciPy, Matplotlib, scikit-learn)</i><i>Machine learning</i><i>HPC · Simorgh cluster</i></div></div>
+        <div><h3><span lang="en">Laboratory</span></h3><div class="chips"><i>FTIR</i><i>GC</i><i>DRS</i><i>DLS</i><i>Fixed-bed breakthrough</i><i>Adsorption–desorption</i><i>Gas sensors</i></div></div>
+        <div><h3><span lang="en">Languages</span></h3><div class="chips"><i><span lang="en">Persian (native)</span></i><i><span lang="en">English</span></i></div></div>
       </div>
     </div>
   </div>
 </section>
 
+<style>
+#resources{margin-top:24px}
+.rhero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#08122a 0%,#0b1733 60%,#07101f 100%);color:#eef1f8;border:1px solid #1e2a47}
+.rhero .tx{padding:clamp(26px,4vw,52px);position:relative;z-index:1}
+.rhero h2{color:#fff;font-size:clamp(34px,4.2vw,56px)}
+.rhero p{color:#c9d1e4;max-width:54ch;margin:0 0 18px}
+.rhero canvas{width:100%;height:100%;min-height:260px;display:block}
+.rsearch{display:flex;background:#fff;border-radius:10px;padding:6px;gap:6px;max-width:560px}
+.rsearch input{flex:1;border:0;font:inherit;font-size:15.5px;padding:8px 10px;color:#121826;background:none;min-width:0}
+.rsearch input:focus{outline:none}
+.rsearch button{font:inherit;font-weight:800;border:0;border-radius:8px;background:var(--blue);color:#fff;padding:0 18px;cursor:pointer;min-height:42px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13.5px;color:#b9c3da}
+.topics button{font:inherit;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid #3a4f86;background:rgba(5,11,26,.5);color:#eef1f8;cursor:pointer}
+.topics button:hover{border-color:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.fc{display:grid;grid-template-columns:120px minmax(0,1fr);background:#0d1834;border:1px solid #1e2a47;border-radius:14px;overflow:hidden;color:#eef1f8;cursor:pointer;text-align:start;font:inherit;padding:0;transition:border-color .2s}
+.fc:hover{border-color:var(--gold)}
+.fc canvas{width:100%;height:100%;min-height:130px;display:block}
+.fc div{padding:16px}
+.fc h3{display:flex;gap:8px;align-items:center;font-size:21px;margin:0 0 6px;color:#fff}
+.fc h3 .ic{color:var(--lblue)}
+.fc p{font-size:13.5px;color:#b9c3da;margin:0 0 10px}
+.fc span.go{font-size:13.5px;font-weight:800;color:#f2c86b}
+.rsec{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:42px 0 16px}
+.rsec h2{margin:0;font-size:clamp(28px,3vw,40px)}
+.rsec a{font-weight:800;font-size:14px;color:var(--blue);text-decoration:none;cursor:pointer}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:start;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
+.cat:hover,.cat[aria-pressed=true]{border-color:var(--blue);transform:translateY(-2px)}
+.cat .ic{width:24px;height:24px;color:var(--blue)}
+.cat b{display:block;font-size:15.5px;margin:8px 0 4px}
+.cat span{font-size:13px;color:var(--mut)}
+.cat em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold)}
+.lbar{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,170px)) auto;gap:10px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.lbar label{display:grid;gap:4px;font-size:12.5px;font-weight:800;color:var(--mut)}
+.lbar input,.lbar select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.vt{display:flex;gap:6px}
+.vt button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.vt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#lib{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#lib.list{grid-template-columns:minmax(0,1fr)}
+#lib li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+#lib.list li{flex-direction:row;align-items:center;gap:16px}
+#lib .k{display:flex;gap:6px;flex-wrap:wrap}
+#lib .k i{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e8ecf4;color:var(--ink)}
+#lib .k i.y{background:rgba(201,160,78,.18);color:#8a6a24}
+#lib h4{margin:0;font-size:16.5px;line-height:1.35}
+#lib p{margin:0;font-size:14px;color:var(--mut);flex:1}
+#lib a.o{font-size:14px;font-weight:800;color:var(--blue);text-decoration:none;white-space:nowrap}
+#lib.list .tw{flex:1}
+#libn{font-size:14px;color:var(--mut);margin:12px 0 0}
+@media(max-width:1100px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}#lib{grid-template-columns:repeat(2,minmax(0,1fr))}.lbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.rhero{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}#lib{grid-template-columns:minmax(0,1fr)}#lib.list li{flex-direction:column;align-items:flex-start}}
+</style>
+<section id="resources" class="panel">
+  <div class="pin">
+    <div class="rhero">
+      <div class="tx">
+        <p class="eye"><span lang="en">Academic resource portal</span></p>
+        <h2><span lang="en">Research Resources</span></h2>
+        <p><span lang="en">A curated collection of books, benchmark papers, software, codes and documents for CFD, multiphase reactors, adsorption and machine learning.</span></p>
+        <form class="rsearch" id="rForm"><input id="rQ" type="search" placeholder="Search books, papers, tools…" aria-label="Search resources"><button type="submit"><span lang="en">Search</span></button></form>
+        <div class="topics"><span lang="en">Topics:</span>
+          <button type="button" data-q="CFD">CFD</button><button type="button" data-q="OpenFOAM">OpenFOAM</button><button type="button" data-q="Fluent">Fluent UDF</button><button type="button" data-q="DEM">CFD–DEM</button><button type="button" data-q="adsorption">Adsorption</button><button type="button" data-q="machine learning">Machine learning</button>
+        </div>
+      </div>
+      <canvas data-anim="spray" aria-label="Animated spray"></canvas>
+    </div>
+    <div class="feat">
+      <button type="button" class="fc" data-cat="books"><canvas data-anim="break"></canvas><div><h3><svg class="ic"><use href="#i-book"/></svg><span lang="en">Books &amp; References</span></h3><p><span lang="en">Core textbooks in CFD, turbulence, reaction engineering and adsorption.</span></p><span class="go"><span lang="en">Browse collection →</span></span></div></button>
+      <button type="button" class="fc" data-cat="benchmarks"><canvas data-anim="solid"></canvas><div><h3><svg class="ic"><use href="#i-db"/></svg><span lang="en">Benchmarks &amp; Papers</span></h3><p><span lang="en">Published studies I reproduce to validate my CFD models.</span></p><span class="go"><span lang="en">View benchmarks →</span></span></div></button>
+      <button type="button" class="fc" data-cat="tools"><canvas data-anim="bed"></canvas><div><h3><svg class="ic"><use href="#i-tool"/></svg><span lang="en">Tools &amp; Software</span></h3><p><span lang="en">Solvers, post-processing and machine-learning libraries I use.</span></p><span class="go"><span lang="en">Explore tools →</span></span></div></button>
+    </div>
+
+    <div class="rsec"><div><p class="eye"><span lang="en">Resource library</span></p><h2><span lang="en">Explore by <em>Category</em></span></h2></div><a id="rAll"><span lang="en">View all resources →</span></a></div>
+    <div class="cats" id="cats"></div>
+
+    <div class="rsec"><div><p class="eye"><span lang="en">Academic resource library</span></p><h2><span lang="en">Browse the <em>Library</em></span></h2></div></div>
+    <div class="lbar">
+      <label><span lang="en">Search</span><input id="lQ" type="search" placeholder="Title, author, keyword…"></label>
+      <label><span lang="en">Category</span><select id="lC"></select></label>
+      <label><span lang="en">Format</span><select id="lF"><option value="">All formats</option><option>Book</option><option>Paper</option><option>Software</option><option>Website</option><option>PDF</option></select></label>
+      <label><span lang="en">Sort</span><select id="lS"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option></select></label>
+      <div class="vt"><button type="button" id="vG" aria-pressed="true" aria-label="Grid view"><svg class="ic"><use href="#i-grid"/></svg></button><button type="button" id="vL" aria-pressed="false" aria-label="List view"><svg class="ic"><use href="#i-list"/></svg></button></div>
+    </div>
+    <ul id="lib"></ul>
+    <p id="libn" aria-live="polite"></p>
+  </div>
+</section>
+<style>
+#pdetail .pin{padding-top:clamp(36px,4.5vw,70px)}
+.pdh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.pdh canvas{width:100%;height:clamp(260px,26vw,360px);display:block;border-radius:14px;background:#07101f;box-shadow:0 24px 60px -20px rgba(7,16,31,.45)}
+.pdh .yr{font-size:14px;color:var(--gold);font-weight:800}
+.pdh h2{font-size:clamp(32px,3.6vw,50px);margin:6px 0 12px}
+.pdbody{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:36px;align-items:start}
+.pdbody h3{font-size:24px;margin:26px 0 10px}
+.pdbody h3:first-child{margin-top:0}
+.pdbody p{color:var(--mut);margin:0 0 10px}
+.pdbody ol,.pdbody ul.m{padding-inline-start:22px;margin:0;color:var(--ink)}
+.pdbody li{margin:0 0 8px}
+.pdbody li b{color:var(--ink)}
+.pside{position:sticky;top:170px;display:grid;gap:14px}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.pbox h4{font-family:"Playfair Display",Georgia,serif;font-size:19px;margin:0 0 10px}
+.pbox dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px}
+.pbox dt{color:var(--mut);font-weight:700}.pbox dd{margin:0}
+.pnav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pnav a{text-decoration:none;font-weight:800;color:var(--blue);max-width:46%}
+.pnav small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+@media(max-width:900px){.pdh,.pdbody{grid-template-columns:minmax(0,1fr)}.pside{position:static}}
+</style>
+<section id="pdetail" class="panel">
+  <div class="pin">
+    <div class="pdh"><div><span class="yr" id="pdS"></span><h2 id="pdT"></h2><p class="lead" id="pdL"></p><div class="tags" id="pdG"></div></div><canvas id="pdC" data-anim="bed" aria-label="Project animation"></canvas></div>
+    <div class="pdbody"><div id="pdB"></div><aside class="pside" id="pdA"></aside></div>
+    <div class="pnav" id="pdN"></div>
+  </div>
+</section>
 <style>
 #contact{position:relative;z-index:1;margin-top:24px;background:var(--navy);color:#eef1f8;overflow:hidden}
 #contact .pin{padding-top:clamp(28px,4vw,56px)}
@@ -634,10 +778,10 @@ footer a{text-decoration:none}
   <div class="pin">
     <div class="cban">
       <div class="tx">
-        <p class="eye"><span lang="en">Contact</span><span lang="fa">تماس</span></p>
-        <h2><span lang="en">Contact &amp;<br><em>Academic Collaboration</em></span><span lang="fa">تماس و<br><em>همکاری علمی</em></span></h2>
+        <p class="eye"><span lang="en">Contact</span></p>
+        <h2><span lang="en">Contact &amp;<br><em>Academic Collaboration</em></span></h2>
         <div class="bar"></div>
-        <p><span lang="en">Get in touch about PhD positions, research collaboration, joint publications and simulation projects in multiphase and reacting flows.</span><span lang="fa">برای موقعیت‌های دکتری، همکاری پژوهشی، انتشار مشترک و پروژه‌های شبیه‌سازی جریان‌های چندفازی و واکنشی با من در تماس باشید.</span></p>
+        <p><span lang="en">Get in touch about PhD positions, research collaboration, joint publications and simulation projects in multiphase and reacting flows.</span></p>
       </div>
       <canvas data-anim="tank" aria-label="Animated stirred-tank flow"></canvas>
       <div class="fade"></div>
@@ -646,60 +790,60 @@ footer a{text-decoration:none}
     <div class="cwrap">
       <aside class="pcard">
         <img alt="Ali Bagheripour" src="data:image/jpeg;base64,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">
-        <h3><span lang="en">Ali Bagheripour</span><span lang="fa">علی باقری‌پور</span></h3>
-        <p class="r"><span lang="en">M.Sc. student in Chemical Engineering — Process Design</span><span lang="fa">دانشجوی کارشناسی ارشد مهندسی شیمی — طراحی فرایند</span></p>
-        <div class="kv"><svg class="ic"><use href="#i-uni"/></svg><div><small><span lang="en">Academic affiliation</span><span lang="fa">وابستگی دانشگاهی</span></small><b><span lang="en">University of Tehran</span><span lang="fa">دانشگاه تهران</span></b></div></div>
-        <div class="kv"><svg class="ic"><use href="#i-mail"/></svg><div><small><span lang="en">Academic email</span><span lang="fa">ایمیل دانشگاهی</span></small><a href="mailto:alibagheripour@ut.ac.ir">alibagheripour@ut.ac.ir</a></div></div>
-        <div class="kv"><svg class="ic"><use href="#i-mail"/></svg><div><small><span lang="en">Personal email</span><span lang="fa">ایمیل شخصی</span></small><a href="mailto:alibageripoor@gmail.com">alibageripoor@gmail.com</a></div></div>
-        <div class="kv"><svg class="ic"><use href="#i-pin"/></svg><div><small><span lang="en">Location</span><span lang="fa">محل سکونت</span></small><b><span lang="en">Nuremberg, Germany</span><span lang="fa">نورنبرگ، آلمان</span></b></div></div>
-        <h4><span lang="en">Profiles</span><span lang="fa">پروفایل‌ها</span></h4>
+        <h3><span lang="en">Ali Bagheripour</span></h3>
+        <p class="r"><span lang="en">M.Sc. student in Chemical Engineering — Process Design</span></p>
+        <div class="kv"><svg class="ic"><use href="#i-uni"/></svg><div><small><span lang="en">Academic affiliation</span></small><b><span lang="en">University of Tehran</span></b></div></div>
+        <div class="kv"><svg class="ic"><use href="#i-mail"/></svg><div><small><span lang="en">Academic email</span></small><a href="mailto:alibagheripour@ut.ac.ir">alibagheripour@ut.ac.ir</a></div></div>
+        <div class="kv"><svg class="ic"><use href="#i-mail"/></svg><div><small><span lang="en">Personal email</span></small><a href="mailto:alibageripoor@gmail.com">alibageripoor@gmail.com</a></div></div>
+        <div class="kv"><svg class="ic"><use href="#i-pin"/></svg><div><small><span lang="en">Location</span></small><b><span lang="en">Nuremberg, Germany</span></b></div></div>
+        <h4><span lang="en">Profiles</span></h4>
         <a class="prow" href="https://github.com/AliBagheripour" target="_blank" rel="noopener"><span class="lg" style="background:#f4f6fb;color:#050b1a"><svg class="ic"><use href="#i-gh"/></svg></span>GitHub<span class="ar">↗</span></a>
-        <a class="prow" href="Ali_Bagheripour_CV.pdf" download><span class="lg" style="background:#c9a04e;color:#050b1a"><svg class="ic"><use href="#i-dl"/></svg></span><span lang="en">Curriculum vitae (PDF)</span><span lang="fa">رزومه (PDF)</span><span class="ar">↓</span></a>
+        <a class="prow" href="Ali_Bagheripour_CV.pdf" download><span class="lg" style="background:#c9a04e;color:#050b1a"><svg class="ic"><use href="#i-dl"/></svg></span><span lang="en">Curriculum vitae (PDF)</span><span class="ar">↓</span></a>
       </aside>
 
       <div>
-        <h3 class="ch3"><span lang="en">Collaboration Opportunities</span><span lang="fa">فرصت‌های همکاری</span></h3><div class="bar"></div>
+        <h3 class="ch3"><span lang="en">Collaboration Opportunities</span></h3><div class="bar"></div>
         <div class="opps">
-          <div class="opp"><svg class="ic"><use href="#i-cap"/></svg><h4><span lang="en">PhD Positions</span><span lang="fa">موقعیت دکتری</span></h4><p><span lang="en">Fully funded doctoral projects in CFD, multiphase reactors, machine learning or adsorption and sensing, starting in 2027.</span><span lang="fa">پروژه‌های دکتری با بورسیه کامل در CFD، راکتورهای چندفازی، یادگیری ماشین یا جذب و حسگری، با شروع در ۲۰۲۷.</span></p><button type="button" data-type="phd"><span class="a">→</span><span lang="en">Discuss a PhD project</span><span lang="fa">گفت‌وگو درباره پروژه دکتری</span></button></div>
-          <div class="opp"><svg class="ic"><use href="#i-users"/></svg><h4><span lang="en">Research Collaboration</span><span lang="fa">همکاری پژوهشی</span></h4><p><span lang="en">Joint research and co-authored publications on reacting flows, CFD–DEM, adsorbents and breath analysis.</span><span lang="fa">پژوهش مشترک و انتشار مقاله در زمینه جریان‌های واکنشی، CFD–DEM، جاذب‌ها و آنالیز تنفس.</span></p><button type="button" data-type="research"><span class="a">→</span><span lang="en">Propose a collaboration</span><span lang="fa">پیشنهاد همکاری</span></button></div>
-          <div class="opp"><svg class="ic"><use href="#i-cpu"/></svg><h4><span lang="en">Simulation Projects</span><span lang="fa">پروژه‌های شبیه‌سازی</span></h4><p><span lang="en">CFD studies in ANSYS Fluent and OpenFOAM, from validated benchmarks to custom UDFs and parametric design.</span><span lang="fa">مطالعات CFD در ANSYS Fluent و OpenFOAM، از صحت‌سنجی مسائل مرجع تا UDF سفارشی و طراحی پارامتری.</span></p><button type="button" data-type="project"><span class="a">→</span><span lang="en">Describe a project</span><span lang="fa">شرح پروژه</span></button></div>
+          <div class="opp"><svg class="ic"><use href="#i-cap"/></svg><h4><span lang="en">PhD Positions</span></h4><p><span lang="en">Fully funded doctoral projects in CFD, multiphase reactors, machine learning or adsorption and sensing, starting in 2027.</span></p><button type="button" data-type="phd"><span class="a">→</span><span lang="en">Discuss a PhD project</span></button></div>
+          <div class="opp"><svg class="ic"><use href="#i-users"/></svg><h4><span lang="en">Research Collaboration</span></h4><p><span lang="en">Joint research and co-authored publications on reacting flows, CFD–DEM, adsorbents and breath analysis.</span></p><button type="button" data-type="research"><span class="a">→</span><span lang="en">Propose a collaboration</span></button></div>
+          <div class="opp"><svg class="ic"><use href="#i-cpu"/></svg><h4><span lang="en">Simulation Projects</span></h4><p><span lang="en">CFD studies in ANSYS Fluent and OpenFOAM, from validated benchmarks to custom UDFs and parametric design.</span></p><button type="button" data-type="project"><span class="a">→</span><span lang="en">Describe a project</span></button></div>
         </div>
 
         <div class="cgrid">
           <div>
-            <h3 class="ch3"><span lang="en">Get in Touch</span><span lang="fa">در تماس باشید</span></h3><div class="bar"></div>
-            <button type="button" class="gcard" data-type="phd"><svg class="ic"><use href="#i-cap"/></svg><div><h4><span lang="en">For Supervisors</span><span lang="fa">برای استادان</span></h4><p><span lang="en">PhD positions, research proposals and interview requests.</span><span lang="fa">موقعیت‌های دکتری، پروپوزال پژوهشی و درخواست مصاحبه.</span></p></div><span class="ar">›</span></button>
-            <button type="button" class="gcard" data-type="research"><svg class="ic"><use href="#i-users"/></svg><div><h4><span lang="en">For Researchers</span><span lang="fa">برای پژوهشگران</span></h4><p><span lang="en">Research collaboration, data and code exchange, and joint publications.</span><span lang="fa">همکاری پژوهشی، تبادل داده و کد و انتشار مشترک.</span></p></div><span class="ar">›</span></button>
-            <h3 class="ch3" style="margin-top:26px"><span lang="en">Connected Networks</span><span lang="fa">شبکه‌های ارتباطی</span></h3><div class="bar"></div>
+            <h3 class="ch3"><span lang="en">Get in Touch</span></h3><div class="bar"></div>
+            <button type="button" class="gcard" data-type="phd"><svg class="ic"><use href="#i-cap"/></svg><div><h4><span lang="en">For Supervisors</span></h4><p><span lang="en">PhD positions, research proposals and interview requests.</span></p></div><span class="ar">›</span></button>
+            <button type="button" class="gcard" data-type="research"><svg class="ic"><use href="#i-users"/></svg><div><h4><span lang="en">For Researchers</span></h4><p><span lang="en">Research collaboration, data and code exchange, and joint publications.</span></p></div><span class="ar">›</span></button>
+            <h3 class="ch3" style="margin-top:26px"><span lang="en">Connected Networks</span></h3><div class="bar"></div>
             <div class="nets">
               <a href="https://github.com/AliBagheripour" target="_blank" rel="noopener"><span class="lg" style="background:#f4f6fb;color:#050b1a"><svg class="ic" style="width:24px;height:24px"><use href="#i-gh"/></svg></span>GitHub</a>
-              <a href="mailto:alibagheripour@ut.ac.ir"><span class="lg" style="background:#2f5be0;color:#fff"><svg class="ic" style="width:24px;height:24px"><use href="#i-mail"/></svg></span><span lang="en">Email</span><span lang="fa">ایمیل</span></a>
-              <a href="Ali_Bagheripour_CV.pdf" download><span class="lg" style="background:#c9a04e;color:#050b1a"><svg class="ic" style="width:24px;height:24px"><use href="#i-doc"/></svg></span><span lang="en">CV</span><span lang="fa">رزومه</span></a>
+              <a href="mailto:alibagheripour@ut.ac.ir"><span class="lg" style="background:#2f5be0;color:#fff"><svg class="ic" style="width:24px;height:24px"><use href="#i-mail"/></svg></span><span lang="en">Email</span></a>
+              <a href="Ali_Bagheripour_CV.pdf" download><span class="lg" style="background:#c9a04e;color:#050b1a"><svg class="ic" style="width:24px;height:24px"><use href="#i-doc"/></svg></span><span lang="en">CV</span></a>
             </div>
           </div>
 
           <form class="form" id="inq" novalidate>
-            <h3><svg class="ic"><use href="#i-mail"/></svg><span lang="en">Send an Inquiry</span><span lang="fa">ارسال پیام</span></h3>
+            <h3><svg class="ic"><use href="#i-mail"/></svg><span lang="en">Send an Inquiry</span></h3>
             <div class="frow">
-              <label><span><span lang="en">Full name</span><span lang="fa">نام کامل</span> *</span><input name="name" required autocomplete="name"></label>
-              <label><span><span lang="en">Email address</span><span lang="fa">ایمیل</span> *</span><input name="email" type="email" required autocomplete="email"></label>
+              <label><span><span lang="en">Full name</span> *</span><input name="name" required autocomplete="name"></label>
+              <label><span><span lang="en">Email address</span> *</span><input name="email" type="email" required autocomplete="email"></label>
             </div>
             <div class="frow">
-              <label><span lang="en">Organization</span><span lang="fa">سازمان یا دانشگاه</span><input name="org" autocomplete="organization"></label>
-              <label><span lang="en">Country</span><span lang="fa">کشور</span><input name="country" autocomplete="country-name"></label>
+              <label><span lang="en">Organization</span><input name="org" autocomplete="organization"></label>
+              <label><span lang="en">Country</span><input name="country" autocomplete="country-name"></label>
             </div>
-            <label><span><span lang="en">Inquiry type</span><span lang="fa">نوع پیام</span> *</span>
+            <label><span><span lang="en">Inquiry type</span> *</span>
               <select name="type" id="itype">
-                <option value="phd">PhD position / ‌موقعیت دکتری</option>
-                <option value="research">Research collaboration / همکاری پژوهشی</option>
-                <option value="project">Simulation project / پروژه شبیه‌سازی</option>
-                <option value="general">General inquiry / پیام عمومی</option>
+                <option value="phd">PhD position</option>
+                <option value="research">Research collaboration</option>
+                <option value="project">Simulation project</option>
+                <option value="general">General inquiry</option>
               </select></label>
-            <label><span><span lang="en">Subject</span><span lang="fa">موضوع</span> *</span><input name="subject" required></label>
-            <label><span><span lang="en">Message</span><span lang="fa">متن پیام</span> *</span><textarea name="msg" required></textarea></label>
-            <button class="btn send" type="submit"><svg class="ic"><use href="#i-mail"/></svg><span lang="en">Send message</span><span lang="fa">ارسال پیام</span></button>
+            <label><span><span lang="en">Subject</span> *</span><input name="subject" required></label>
+            <label><span><span lang="en">Message</span> *</span><textarea name="msg" required></textarea></label>
+            <button class="btn send" type="submit"><svg class="ic"><use href="#i-mail"/></svg><span lang="en">Send message</span></button>
             <p id="fmsg" aria-live="polite"></p>
-            <p class="note"><span lang="en">Sending opens your email app with the message ready to send to alibagheripour@ut.ac.ir.</span><span lang="fa">با زدن ارسال، برنامه ایمیل شما با پیام آماده برای alibagheripour@ut.ac.ir باز می‌شود.</span></p>
+            <p class="note"><span lang="en">Sending opens your email app with the message ready to send to alibagheripour@ut.ac.ir.</span></p>
           </form>
         </div>
       </div>
@@ -707,7 +851,7 @@ footer a{text-decoration:none}
   </div>
 </section>
 </main>
-<footer class="wrap"><div class="in"><span><span lang="en">© 2026 Ali Bagheripour</span><span lang="fa">© ۲۰۲۶ علی باقری‌پور</span></span><a href="#home"><span lang="en">Back to top ↑</span><span lang="fa">بازگشت به بالا ↑</span></a></div></footer>
+<footer class="wrap"><div class="in"><span><span lang="en">© 2026 Ali Bagheripour</span></span><a href="#" id="toTop"><span lang="en">Back to top ↑</span></a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -719,7 +863,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 const rgba=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-function ramp(stops){ const S=stops.map(hex); return t=>{ t=clamp(t,0,1)*(S.length-1); const i=Math.min(S.length-2,Math.floor(t)); return mix(S[i],S[i+1],t-i); }; }
+function ramp(stops){ const S=stops.map(hex); return t=>{ t=clamp(t||0,0,1)*(S.length-1); const i=Math.min(S.length-2,Math.floor(t)); return mix(S[i],S[i+1],t-i); }; }
 const ICE=ramp(['#0e2466','#1f4fd1','#3f8cff','#7fd4ff','#ffffff','#f2c86b']);
 const FIRE=ramp(['#2a0a12','#7a1a1a','#d2461f','#f39a2b','#ffd76b','#fffbe8']);
 const COOL=ramp(['#d2461f','#f39a2b','#f2d38a','#9ad0ff','#3f8cff']);
@@ -731,9 +875,8 @@ function fit(cv,ctx){ const d=dprOf(), W=cv.clientWidth, H=cv.clientHeight; if(c
 function visWatch(el,cb){ const o=new IntersectionObserver(es=>cb(es[0].isIntersecting)); o.observe(el); return o; }
 
 /* ---------- language, theme, search, menu ---------- */
-function setLang(l){ root.lang=l; root.dir=l==='fa'?'rtl':'ltr'; store.set('ab-lang',l); requestAnimationFrame(layoutThread); }
-if(store.get('ab-lang')) setLang(store.get('ab-lang'));
-document.getElementById('lang').addEventListener('click',()=>setLang(isFa()?'en':'fa'));
+function setLang(l){ root.lang=l; root.dir=l==='fa'?'rtl':'ltr'; store.set('ab-lang',l); requestAnimationFrame(()=>{ layoutThread(); if(window.__libRender) window.__libRender(); }); }
+setLang('en');
 const themeSel=document.getElementById('theme');
 function setTheme(v){ if(v==='system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme',v); themeSel.value=v; store.set('ab-theme',v); }
 if(store.get('ab-theme')) setTheme(store.get('ab-theme'));
@@ -742,9 +885,9 @@ themeSel.addEventListener('change',()=>setTheme(themeSel.value));
 const sbox=document.getElementById('sbox'), q=document.getElementById('q'), res=document.getElementById('res');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function runSearch(){ const v=q.value.trim().toLowerCase();
-  const items=[...document.querySelectorAll('main h2, main h3')].map(h=>{ const box=h.closest('li,.step,.card,div'); return {t:h.innerText.trim(),sec:(h.closest('section')||{}).id||'home',ctx:(box?box.innerText:'').toLowerCase(),el:h}; }).filter(o=>o.t&&(!v||o.t.toLowerCase().includes(v)||o.ctx.includes(v))).slice(0,12);
+  const items=[...document.querySelectorAll('main > section h2, main > section h3')].map(h=>{ const box=h.closest('li,.step,.card,div'); return {t:h.innerText.trim(),sec:(h.closest('section')||{}).id||'home',ctx:(box?box.innerText:'').toLowerCase(),el:h}; }).filter(o=>o.t&&(!v||o.t.toLowerCase().includes(v)||o.ctx.includes(v))).slice(0,12);
   res.innerHTML=items.map((o,i)=>`<li><a href="#${esc(o.sec)}" data-i="${i}">${esc(o.t)}<small>#${esc(o.sec)}</small></a></li>`).join('')||`<li style="padding:10px 12px;color:#566074">${isFa()?'نتیجه‌ای یافت نشد':'No results'}</li>`;
-  res.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); closeS(); items[+a.dataset.i].el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}); })); }
+  res.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); closeS(); const el=items[+a.dataset.i].el; goTo(pageOf(el)); setTimeout(()=>el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'}),80); })); }
 function openS(){ sbox.classList.add('open'); q.value=''; q.placeholder=isFa()?'جست‌وجو در پروژه‌ها، روش‌ها و نوشته‌ها…':'Search projects, methods, writing…'; runSearch(); q.focus(); }
 function closeS(){ sbox.classList.remove('open'); }
 document.getElementById('openSearch').addEventListener('click',openS);
@@ -753,21 +896,99 @@ sbox.addEventListener('click',e=>{ if(e.target===sbox) closeS(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeS(); if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); openS(); } });
 
 const links=[...document.querySelectorAll('.menu a')];
-const navObs=new IntersectionObserver(es=>{ for(const e of es) if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); },{rootMargin:'-45% 0px -50% 0px'});
-links.forEach(a=>{ const s=document.querySelector(a.getAttribute('href')); if(s) navObs.observe(s); });
+const PROJ={
+'cfd-dem-fluidized-beds':{a:'bed',t:'CFD–DEM of pulsed fluidized beds',st:'2026 · completed',tags:['OpenFOAM','PhasicFlow','CFD–DEM','HPC'],
+ lead:'Coupled Eulerian–Lagrangian simulation of gas–solid fluidized-bed reactors under pulsed gas flow, resolving the motion of every particle.',
+ sum:['Pulsing the fluidizing gas is a simple way to break up bubbles and channels in gas–solid fluidized beds and to improve mixing and contact between gas and solids. To study these effects at particle level, I set up coupled CFD–DEM simulations in which the gas phase is solved on an Eulerian grid and each particle is tracked individually.'],
+ meth:[['Gas phase','solved with OpenFOAM using the volume-averaged Navier–Stokes equations, with the local voidage computed from the particle positions.'],['Particle phase','discrete element method with PhasicFlow (Norouzi, 2023), including particle–particle and particle–wall contacts.'],['Coupling','two-way momentum exchange through a drag model between the fluid cells and the particles.'],['Pulsed inlet','time-varying gas velocity at the distributor to represent pulsed fluidization.'],['Computing','parallel runs on up to 64 cores of the Simorgh HPC cluster, Amirkabir University of Technology.']],
+ out:'Particle velocity fields, bed expansion and solids mixing under pulsed and steady gas supply, providing a basis for comparing operating conditions.',
+ tools:'OpenFOAM, PhasicFlow, ParaView, Linux HPC',ref:'H.R. Norouzi, Computer Physics Communications 291 (2023) 108821'},
+'aluminium-combustion':{a:'burn',t:'Combustion and afterburning of aluminium particles',st:'2026 · completed',tags:['ANSYS Fluent','DPM','Combustion'],
+ lead:'Lagrangian simulation of aluminium particles burning and afterburning in a closed chamber.',
+ sum:['Aluminium particles release a large amount of energy when they burn, and the afterburning of the products with surrounding air extends the heat release in time and space. I modelled this process in a chamber to follow particle heating, ignition and combustion together with the gas-phase reaction and heat transfer.'],
+ meth:[['Particles','discrete phase model (DPM) with Lagrangian tracking of aluminium particles injected into the chamber.'],['Combustion','particle combustion coupled to gas-phase species transport and reaction, with heat release to the gas.'],['Coupling','two-way exchange of mass, momentum and energy between particles and gas.'],['Turbulence','RANS turbulence modelling of the chamber flow.']],
+ out:'Particle temperature histories, burnout along the trajectories and the resulting temperature and species fields in the chamber.',
+ tools:'ANSYS Fluent',ref:''},
+'stirred-tank-thermal-safety':{a:'tank',t:'Thermal safety of a semibatch stirred-tank reactor',st:'2026 · completed, sparger study ongoing',tags:['ANSYS Fluent','MRF','UDF','UDS','Dynamic mesh'],
+ lead:'CFD validation of Milewska & Molga (2010) for an RC1 laboratory reactor, coupling hydrodynamics, exothermic kinetics and heat removal.',
+ sum:['Exothermic batch and semibatch reactors can run away if heat generation exceeds heat removal. I reproduced the RC1 reactor study of Milewska & Molga (2010) in ANSYS Fluent to predict the reactor temperature and concentrations during operation, and then extended the model with a gas sparger to study its effect on temperature control.'],
+ meth:[['Geometry and mesh','RC1 Mettler Toledo vessel (inner diameter 115 mm, impeller diameter 60 mm, four baffles and four blades); geometry built in DesignModeler and meshed with about 355,000 elements.'],['Hydrodynamics','moving reference frame (MRF) for the impeller at 800 rpm with second-order discretization; the velocity field was compared with the published flow pattern.'],['Kinetics','four species solved as user-defined scalars (UDS), with reaction and heat-release source terms written in compiled C user-defined functions.'],['Energy','energy equation with a jacket wall temperature boundary condition and transient integration with a frozen flow field.'],['Semibatch dosing','dynamic mesh with layering to follow the rising liquid level during feeding.'],['Follow-on','two-phase model with a real sparger geometry to quantify how gas injection lowers the reactor temperature.']],
+ out:'Velocity field and temperature and concentration histories for the batch and semibatch cases, including a correction of the species source terms for consistency with the transport equations.',
+ tools:'ANSYS Workbench, DesignModeler, ANSYS Fluent (C UDFs)',ref:'A. Milewska, E. Molga, Chemical Engineering Research and Design 88 (2010) 304–319'},
+'reactive-spray-dryer':{a:'spray',t:'Reactive spray dryer, Euler–Lagrange',st:'Dec 2026 · research proposal',tags:['Euler–Lagrange','DPM law','SST k–ω','DOE'],
+ lead:'Proposed CFD study of a co-current spray dryer in which droplets dry and react inside the particle.',
+ sum:['In reactive spray drying, droplets do not only lose water: a chemical reaction takes place inside the forming particle (here, the synthesis of KO₂). The proposal develops a CFD model that couples drying, crust formation and in-particle reaction with the gas flow in the dryer.'],
+ meth:[['Gas flow','co-current dryer with the SST k–ω turbulence model.'],['Droplets','Euler–Lagrange tracking with two-way coupling of mass, momentum and energy.'],['Drying','two-stage drying model with an additional resistance once a porous crust forms.'],['Reaction','multi-reaction network inside the particle implemented in a custom DPM law.'],['Calibration and design','single-droplet calibration followed by a Box–Behnken design of experiments for the operating conditions.']],
+ out:'Planned outputs: particle temperature and moisture histories, product conversion and operating windows for the dryer.',
+ tools:'ANSYS Fluent (custom DPM law, UDFs)',ref:''},
+'particle-formation-pbm':{a:'pbm',t:'Reaction-driven particle formation (CFD–PBM)',st:'2026 · in progress',tags:['PBM','Method of moments','UDF','UDS'],
+ lead:'2D channel model in which porous solid particles form by reaction and then shrink.',
+ sum:['When particles form from a reacting liquid, their size distribution depends on the local flow and concentrations. I am developing a CFD–population balance model in a 2D channel to predict nucleation, growth and later shrinkage of porous particles.'],
+ meth:[['Population balance','moments of the size distribution solved as user-defined scalars.'],['Source terms','nucleation, growth and shrinkage rates implemented in compiled UDFs.'],['Validation','the framework was first tested on BaSO₄ precipitation (Marchisio et al., 2002).'],['Flow','laminar channel flow with species transport and reaction.']],
+ out:'Moment fields and mean particle size along the channel, with the validated BaSO₄ case as reference.',
+ tools:'ANSYS Workbench, ANSYS Fluent (UDS, UDFs)',ref:'Marchisio et al. (2002), BaSO₄ precipitation'},
+'solidification-shrinkage':{a:'solid',t:'Solidification shrinkage with VOF',st:'2026 · validation',tags:['VOF','Solidification','ANSYS Fluent'],
+ lead:'Reproducing Sun & Garimella (2007): slab solidification and casting in a cylindrical mould.',
+ sum:['When a liquid solidifies, its volume shrinks and a cavity can form at the top of the casting. Following Sun & Garimella (2007), I combined the solidification–melting model with the volume-of-fluid (VOF) method to capture the moving solid front and the shrinkage cavity.'],
+ meth:[['Benchmark 1','one-dimensional slab solidification compared with the reference solution.'],['Benchmark 2','casting in a cylindrical mould with the shrinkage cavity forming at the free surface.'],['Models','enthalpy–porosity solidification–melting model coupled with VOF for the air–melt interface.']],
+ out:'Solid-front position, temperature fields and cavity shape compared with the published results.',
+ tools:'ANSYS Fluent',ref:'Sun & Garimella (2007)'},
+'cascade-water-cooling':{a:'cool',t:'Stepped-cascade water cooling with fans',st:'2026 · design study',tags:['SpaceClaim','ANSYS Fluent','DPM'],
+ lead:'CFD design study for cooling 1300 m³/h of water from 40 to 35 °C on a stepped, zig-zag inclined surface.',
+ sum:['The design cools a large water flow by letting it run down an 8 m high, 80 m long stepped surface while fans blow air across it. CFD was used to evaluate air–water heat and mass transfer and the loss of droplets.'],
+ meth:[['Geometry','stepped zig-zag inclined surface and fan layout built in SpaceClaim.'],['Heat and mass transfer','air–water heat transfer and evaporation along the surface.'],['Droplets','discrete phase model for droplets and a drift eliminator to limit carry-over.']],
+ out:'Predicted water outlet temperature, air temperature and humidity fields and droplet carry-over, used to assess the design.',
+ tools:'ANSYS SpaceClaim, ANSYS Fluent',ref:''},
+'breath-voc-adsorption':{a:'break',t:'Fixed-bed breakthrough of breath VOCs',st:'M.Sc. thesis · experimental',tags:['Breakthrough curves','Adsorption','Python','FTIR','GC'],
+ lead:'Selective adsorbents that capture trace VOCs from exhaled breath while rejecting water vapour and CO₂.',
+ sum:['Volatile organic compounds in exhaled breath are promising biomarkers for non-invasive disease diagnosis, but they occur at very low concentrations together with large amounts of water and CO₂. My M.Sc. thesis in the Catalysis and Nanostructured Materials Laboratory, University of Tehran (supervisors: Prof. Abbas Ali Khodadadi and Prof. Yadollah Mortazavi), develops adsorbents that pre-concentrate these compounds selectively.'],
+ meth:[['Adsorbents','CB-CTP samples, activated carbon modified under CH₄ and H₂ and by TMCS silylation, reduced graphene oxide, and Tenax as a commercial reference.'],['Breakthrough tests','fixed bed with 100 cc/min feed, 0.3 g adsorbent at 27 °C, 5% CO₂ and 3.39% H₂O.'],['Desorption','temperature-programmed desorption in zero air from 25 to 250 °C.'],['VOC series','isoprene and benzene at ppm levels, first dry and then with CO₂ and humidity, to quantify competitive adsorption.'],['Analysis','Python workflow for integrating breakthrough curves with dead-volume correction; characterization with FTIR, GC, DRS and DLS.']],
+ out:'Adsorption capacities for CO₂, water, isoprene and benzene on each sample, showing which surface modifications reduce water and CO₂ uptake while keeping VOC capacity.',
+ tools:'Fixed-bed set-up, FTIR, GC, DRS, DLS, Python',ref:''}};
+const PORDER=Object.keys(PROJ);
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showProject(pj){ const slug=Object.keys(PROJ).find(k=>PROJ[k]===pj);
+  document.getElementById('pdS').textContent=pj.st; document.getElementById('pdT').textContent=pj.t; document.getElementById('pdL').textContent=pj.lead;
+  document.getElementById('pdG').innerHTML=pj.tags.map(x=>'<i>'+escH(x)+'</i>').join('');
+  document.getElementById('pdB').innerHTML='<h3>Summary</h3>'+pj.sum.map(x=>'<p>'+escH(x)+'</p>').join('')+'<h3>Methods</h3><ul class="m">'+pj.meth.map(m=>'<li><b>'+escH(m[0])+':</b> '+escH(m[1])+'</li>').join('')+'</ul><h3>Outcome</h3><p>'+escH(pj.out)+'</p>';
+  document.getElementById('pdA').innerHTML='<div class="pbox"><h4>Project facts</h4><dl><dt>Status</dt><dd>'+escH(pj.st)+'</dd><dt>Tools</dt><dd>'+escH(pj.tools)+'</dd>'+(pj.ref?'<dt>Reference</dt><dd>'+escH(pj.ref)+'</dd>':'')+'</dl></div><div class="pbox"><h4>Discuss this project</h4><p style="margin:0 0 12px;color:var(--mut);font-size:14.5px">Questions about the model or the results are welcome.</p><a class="btn dark" href="#/contact">Contact me</a></div>';
+  const i=PORDER.indexOf(slug), pv=PROJ[PORDER[(i+PORDER.length-1)%PORDER.length]], nx=PROJ[PORDER[(i+1)%PORDER.length]];
+  document.getElementById('pdN').innerHTML='<a href="#/projects/'+PORDER[(i+PORDER.length-1)%PORDER.length]+'"><small>← Previous project</small>'+escH(pv.t)+'</a><a href="#/projects/'+PORDER[(i+1)%PORDER.length]+'" style="text-align:end"><small>Next project →</small>'+escH(nx.t)+'</a>';
+  const o=thumbs.find(q=>q.el.id==='pdC'); if(o){ o.a=anims[pj.a]; o.el.dataset.anim=pj.a; o.w=0; } }
+const PAGES={'/':['home','overview','research','workflow','projects','experience','twin','writing','education','resources','contact'],'/project':['pdetail'],'/research':['research','workflow'],'/projects':['projects'],'/experience':['experience'],'/twin':['twin'],'/publications':['writing'],'/skills':['education'],'/resources':['resources'],'/contact':['contact']};
+const allSecs=[...document.querySelectorAll('main > section')];
+function pageOf(el){ const sec=el.closest('section'); for(const [p,ids] of Object.entries(PAGES)) if(p!=='/'&&p!=='/project'&&ids.includes(sec&&sec.id)) return p; return '/'; }
+function curPage(){ const h=location.hash.replace(/^#/,''); if(/^\/projects\/[a-z0-9-]+$/.test(h)&&PROJ[h.split('/')[2]]) return '/project'; return PAGES[h]?h:'/'; }
+function goTo(p){ if(location.hash!=='#'+p) location.hash='#'+p; else route(); }
+function route(){ const p=curPage(), ids=PAGES[p];
+  allSecs.forEach(sc=>sc.classList.toggle('pg-off',!ids.includes(sc.id)));
+  const cr=document.getElementById('crumb'); cr.classList.toggle('pg-off',p==='/'); document.body.classList.toggle('paged',p!=='/');
+  const np=p==='/project'?'/projects':p;
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+np));
+  const on=links.find(a=>a.getAttribute('href')==='#'+np);
+  let pj=null; if(p==='/project'){ pj=PROJ[location.hash.split('/')[2]]; showProject(pj); }
+  document.getElementById('crumbT').innerHTML=pj?'<a href="#/projects">Projects</a><span aria-hidden="true" style="margin:0 8px">/</span>'+pj.t:(on?on.innerHTML:'');
+  if(on) on.scrollIntoView({block:'nearest',inline:'nearest'});
+  scrollTo({top:0,behavior:'auto'});
+  main.classList.remove('fadein'); void main.offsetWidth; if(!RM) main.classList.add('fadein');
+  requestAnimationFrame(()=>{ layoutThread(); dispatchEvent(new Event('resize')); });
+  const t=pj?pj.t:(on?on.textContent.trim():''); document.title=(t&&p!=='/'?t+' · ':'')+'Ali Bagheripour'; }
+addEventListener('hashchange',route);
+document.getElementById('toTop').addEventListener('click',e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?'auto':'smooth'}); });
 
 /* ---------- golden thread ---------- */
 const main=document.getElementById('main'), thL=document.getElementById('thLine'), thG=document.getElementById('thGlow'), thD=document.getElementById('thDot');
 let thLen=0;
 function layoutThread(){
   const W=main.clientWidth, top=main.getBoundingClientRect().top+scrollY;
-  const box=id=>{ const r=document.getElementById(id).getBoundingClientRect(); return {t:r.top+scrollY-top,b:r.bottom+scrollY-top,h:r.height}; };
+  const vis=allSecs.filter(x=>!x.classList.contains('pg-off'));
+  if(!vis.length||!W){ thLen=0; thL.setAttribute('d',''); thG.setAttribute('d',''); return; }
   const mp=parseFloat(getComputedStyle(main).paddingLeft)||16, pp=Math.max(20,Math.min(96,innerWidth*0.05));
-  const xl=mp+pp*0.42, xr=W-mp-pp*0.42;
-  const H=box('home'), O=box('overview'), Rs=box('research'), C=box('contact');
-  const pts=[[W*0.5,H.b-90],[W*0.5,H.b+12],[xr,O.t+O.h*0.22],[xr,O.b-90],[xl,Rs.t+30]];
-  ['research','workflow','projects','twin','writing','education'].forEach((id,i)=>{ const b=box(id); pts.push([xl+(i%2?14:-6),b.b-30]); });
-  pts.push([xl,C.t+60]);
+  const xl=mp+pp*0.42, xr=W-mp-pp*0.42, pts=[];
+  vis.forEach((sec,i)=>{ const r=sec.getBoundingClientRect(), t=r.top+scrollY-top, b=r.bottom+scrollY-top, x=i%2?xr:xl;
+    if(i===0&&sec.id==='home'){ pts.push([W*0.5,b-90],[W*0.5,b+12]); return; }
+    pts.push([x,t+36],[x+(i%2?-8:8),b-30]); });
+  if(pts.length<2) pts.push([pts[0][0],pts[0][1]+60]);
   if(root.dir==='rtl') pts.forEach(p=>p[0]=W-p[0]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;
   for(let i=1;i<pts.length;i++){ const [x0,y0]=pts[i-1],[x1,y1]=pts[i],my=(y1-y0)*0.5; d+=` C${x0} ${y0+my}, ${x1} ${y1-my}, ${x1} ${y1}`; }
@@ -927,7 +1148,7 @@ cv.addEventListener('pointerup',()=>dragT=null);
 const fV=document.getElementById('fVort'), fS=document.getElementById('fSpeed'), fP=document.getElementById('fPause');
 function setField(f){ field=f; fV.setAttribute('aria-pressed',f==='vort'); fS.setAttribute('aria-pressed',f==='speed'); if(N) paintLBM(); }
 fV.addEventListener('click',()=>setField('vort')); fS.addEventListener('click',()=>setField('speed'));
-function setRun(r){ running=r; fP.innerHTML=r?'<span lang="en">Pause</span><span lang="fa">توقف</span>':'<span lang="en">Play</span><span lang="fa">اجرا</span>'; }
+function setRun(r){ running=r; fP.innerHTML=r?'<span lang="en">Pause</span>':'<span lang="en">Play</span>'; }
 fP.addEventListener('click',()=>setRun(!running));
 
 /* ---------- single droplet drying model ---------- */
@@ -1081,7 +1302,7 @@ const thumbs=[...document.querySelectorAll('canvas[data-anim]')].map(el=>({el,ct
 function sizeThumb(o){ const d=dprOf(); o.w=o.el.clientWidth; o.h=o.el.clientHeight; o.el.width=Math.round(o.w*d); o.el.height=Math.round(o.h*d); o.ctx.setTransform(d,0,0,d,0,0); o.s={}; o.a.init(o.s,o.w,o.h); }
 const thumbObs=new IntersectionObserver(es=>{ for(const e of es){ const o=thumbs.find(q=>q.el===e.target); if(o) o.vis=e.isIntersecting; } });
 thumbs.forEach(o=>{ sizeThumb(o); thumbObs.observe(o.el); });
-const drawThumb=(o,t)=>o.a.draw(o.ctx,o.w,o.h,t,o.s);
+const drawThumb=(o,t)=>{ if(Math.abs(o.el.clientWidth-o.w)>2||Math.abs(o.el.clientHeight-o.h)>2) sizeThumb(o); if(o.w<10||o.h<10) return; o.a.draw(o.ctx,o.w,o.h,t,o.s); };
 
 /* ---------- digital twin ---------- */
 const Rg=8.314, kf=T=>0.004*Math.exp(-70000/Rg*(1/T-1/308.15));
@@ -1124,8 +1345,8 @@ function drawTwin(){ const [W,H]=fit(tc,tcx); tcx.clearRect(0,0,W,H);
 }
 let twinVis=false; visWatch(tc,v=>twinVis=v);
 const asB=document.getElementById('tAs'), runB=document.getElementById('tRun');
-asB.addEventListener('click',()=>{ assim=!assim; asB.setAttribute('aria-pressed',assim); asB.innerHTML=assim?'<span lang="en">Assimilation on</span><span lang="fa">هم‌گون‌سازی روشن</span>':'<span lang="en">Assimilation off</span><span lang="fa">هم‌گون‌سازی خاموش</span>'; });
-runB.addEventListener('click',()=>{ trun=!trun; runB.innerHTML=trun?'<span lang="en">Pause</span><span lang="fa">توقف</span>':'<span lang="en">Play</span><span lang="fa">اجرا</span>'; });
+asB.addEventListener('click',()=>{ assim=!assim; asB.setAttribute('aria-pressed',assim); asB.innerHTML=assim?'<span lang="en">Assimilation on</span>':'<span lang="en">Assimilation off</span>'; });
+runB.addEventListener('click',()=>{ trun=!trun; runB.innerHTML=trun?'<span lang="en">Pause</span>':'<span lang="en">Play</span>'; });
 document.getElementById('tReset').addEventListener('click',()=>{ resetTwin(); drawTwin(); });
 tjI.addEventListener('input',()=>{ document.getElementById('tjo').textContent=tjI.value+' °C'; });
 fdI.addEventListener('input',()=>{ document.getElementById('fdo').textContent=fdI.value+' mmol/s'; });
@@ -1135,7 +1356,7 @@ const t0=performance.now();
 for(let i=0;i<(RM?420:300);i++) advect(0.05);
 initLBM(); resetTwin();
 if(N){ for(let s=0;s<(RM?1600:700);s++){ collide(); stream(); } paintLBM(); }
-if(RM){ setRun(false); trun=false; runB.innerHTML='<span lang="en">Play</span><span lang="fa">اجرا</span>'; }
+if(RM){ setRun(false); trun=false; runB.innerHTML='<span lang="en">Play</span>'; }
 for(let i=0;i<150;i++) twinTick();
 drawHero(0); drawDrop(3); thumbs.forEach(o=>drawThumb(o,2)); drawTwin(); drawPulse(0);
 function frame(now){ const t=(now-t0)/1000;
@@ -1146,7 +1367,7 @@ function frame(now){ const t=(now-t0)/1000;
   if(twinVis){ if(trun) twinTick(); drawTwin(); }
   requestAnimationFrame(frame); }
 requestAnimationFrame(frame);
-layoutThread(); addEventListener('load',layoutThread); if(document.fonts) document.fonts.ready.then(layoutThread);
+route(); addEventListener('load',layoutThread); if(document.fonts) document.fonts.ready.then(layoutThread);
 let rt; const sizeObs=new ResizeObserver(()=>{ clearTimeout(rt); rt=setTimeout(()=>{ layoutThread(); const w=cv.clientWidth; if(Math.abs(w-(cv._w||0))>40){ cv._w=w; initLBM(); for(let s=0;s<300;s++){ collide(); stream(); } paintLBM(); } thumbs.forEach(o=>{ if(Math.abs(o.el.clientWidth-o.w)>2) sizeThumb(o); }); },200); }); sizeObs.observe(main);
 cv._w=cv.clientWidth;
 addEventListener('claude:export',e=>{ const rows=[...document.querySelectorAll('.plist li')].map(c=>({Project:c.querySelector('h3').innerText,Status:c.querySelector('.yr').innerText,Summary:c.querySelector('p').innerText})); e.detail.setRows('.plist',rows); });
@@ -1172,6 +1393,66 @@ f.addEventListener('submit',e=>{ e.preventDefault();
   const body=[f.msg.value.trim(),'','—',f.name.value.trim(),f.email.value.trim(),[f.org.value.trim(),f.country.value.trim()].filter(Boolean).join(', ')].filter((x,i)=>i<5||x).join('\n');
   location.href='mailto:alibagheripour@ut.ac.ir?subject='+encodeURIComponent('['+subj[ty.value]+'] '+f.subject.value.trim())+'&body='+encodeURIComponent(body);
   fm.textContent=fa()?'برنامه ایمیل شما باز شد؛ پیام را از آنجا ارسال کنید.':'Your email app has opened — send the message from there.'; });
+}
+</script>
+
+<script>
+{
+const CATS=[
+ ['books','i-book','Books & References','کتاب‌ها و مراجع','Core textbooks and handbooks.','کتاب‌های پایه و مرجع.'],
+ ['benchmarks','i-db','Validation Benchmarks','مسائل مرجع صحت‌سنجی','Papers reproduced in my CFD work.','مقاله‌های بازتولیدشده در کارهای CFD.'],
+ ['papers','i-doc','Key Papers','مقاله‌های کلیدی','Papers that shape my research.','مقاله‌های اثرگذار بر پژوهش من.'],
+ ['tools','i-tool','Software & Tools','نرم‌افزار و ابزار','Solvers and post-processing.','حل‌گرها و پس‌پردازش.'],
+ ['code','i-code','Codes & Scripts','کدها و اسکریپت‌ها','UDFs, Python and ML libraries.','UDF، Python و کتابخانه‌های ML.'],
+ ['learn','i-cap','Tutorials & Learning','آموزش و یادگیری','Guides and learning material.','راهنما و منابع آموزشی.'],
+ ['lab','i-flask','Lab Methods','روش‌های آزمایشگاهی','Adsorption and characterization.','جذب و شناسایی مواد.'],
+ ['links','i-link','Useful Links','پیوندهای مفید','Communities and job boards.','انجمن‌ها و آگهی‌های شغلی.'],
+ ['ml','i-chart','Machine Learning','یادگیری ماشین','ML for fluids and reactors.','یادگیری ماشین برای سیالات و راکتورها.'],
+ ['cv','i-users','CV & Documents','رزومه و اسناد','My academic documents.','اسناد علمی من.']];
+const L=[
+ ['books','Book',2020,'Computational Methods for Fluid Dynamics (4th ed.)','J.H. Ferziger, M. Perić, R.L. Street · Springer','Finite-volume methods, turbulence and multiphase basics.',''],
+ ['books','Book',2007,'An Introduction to Computational Fluid Dynamics: The Finite Volume Method','H.K. Versteeg, W. Malalasekera · Pearson','Standard introduction to FVM discretization and solvers.',''],
+ ['books','Book',2000,'Turbulent Flows','S.B. Pope · Cambridge University Press','Turbulence theory, RANS closures and LES.',''],
+ ['books','Book',2011,'Multiphase Flows with Droplets and Particles (2nd ed.)','C.T. Crowe et al. · CRC Press','Euler–Lagrange modelling, particle drag and coupling.',''],
+ ['books','Book',2016,'Elements of Chemical Reaction Engineering (5th ed.)','H.S. Fogler · Pearson','Reactor design, kinetics and thermal safety.',''],
+ ['books','Book',1984,'Principles of Adsorption and Adsorption Processes','D.M. Ruthven · Wiley','Equilibrium, kinetics and fixed-bed breakthrough.',''],
+ ['benchmarks','Paper',2010,'Safety aspects in modelling and operating of batch and semibatch stirred tank chemical reactors','A. Milewska, E. Molga · Chem. Eng. Res. Des. 88, 304–319','RC1 reactor benchmark validated with MRF, UDF kinetics and dynamic mesh.',''],
+ ['benchmarks','Paper',2007,'Sun & Garimella (2007): solidification with volume shrinkage','Benchmark study','Slab and cylindrical casting benchmark for solidification shrinkage.',''],
+ ['benchmarks','Paper',2002,'Marchisio et al. (2002): BaSO₄ precipitation','Benchmark study','Reference case for the population-balance framework.',''],
+ ['papers','Paper',2024,'Machine learning-assisted discovery of flow reactor designs','T. Savage, N. Basha, J. McDonough, J. Krassowski, O.K. Matar, E.A. del Rio Chanona · Nature Chemical Engineering 1, 522–531','CFD + multi-fidelity Bayesian optimisation of coiled-tube reactors.','https://arxiv.org/abs/2308.08841'],
+ ['papers','Paper',2023,'PhasicFlow: A parallel, multi-architecture open-source code for DEM simulations','H.R. Norouzi · Computer Physics Communications 291, 108821','The DEM code used in my CFD–DEM fluidized-bed work.','https://doi.org/10.1016/j.cpc.2023.108821'],
+ ['tools','Software',2026,'OpenFOAM','Open-source CFD toolbox','Finite-volume solvers, meshing and parallel runs on HPC.','https://www.openfoam.com'],
+ ['tools','Software',2026,'PhasicFlow (GitHub)','Open-source DEM code','Coupled with OpenFOAM for CFD–DEM simulations.','https://github.com/PhasicFlow/phasicFlow'],
+ ['tools','Software',2026,'ParaView','Open-source visualization','Post-processing of OpenFOAM and CFD–DEM results.','https://www.paraview.org'],
+ ['code','Software',2026,'Python','Programming language','Data analysis, breakthrough curves and ML workflows.','https://www.python.org'],
+ ['ml','Software',2026,'scikit-learn','Machine learning in Python','Regression and surrogate models for process data.','https://scikit-learn.org'],
+ ['links','Website',2026,'CFD Online','Community, forums and CFD jobs','Discussion forums and the CFD jobs database.','https://www.cfd-online.com'],
+ ['cv','PDF',2026,'Curriculum vitae – Ali Bagheripour','PDF','Full academic CV with education, projects and skills.','Ali_Bagheripour_CV.pdf']];
+const fa=()=>document.documentElement.lang==='fa';
+const cats=document.getElementById('cats'), lib=document.getElementById('lib'), lQ=document.getElementById('lQ'), lC=document.getElementById('lC'), lF=document.getElementById('lF'), lS=document.getElementById('lS'), n=document.getElementById('libn');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+cats.innerHTML=CATS.map(c=>`<button type="button" class="cat" data-cat="${c[0]}" aria-pressed="false"><svg class="ic"><use href="#${c[1]}"/></svg><b><span lang="en">${c[2]}</span></b><span><span lang="en">${c[4]}</span></span><br><em>${L.filter(x=>x[0]===c[0]).length} <span lang="en">items</span></em></button>`).join('');
+function fillCats(){ const v=lC.value; lC.innerHTML='<option value="">'+(fa()?'همه دسته‌ها':'All categories')+'</option>'+CATS.map(c=>`<option value="${c[0]}">${fa()?c[3]:c[2]}</option>`).join(''); lC.value=v; }
+function render(){ fillCats(); const q=lQ.value.trim().toLowerCase(), c=lC.value, f=lF.value;
+  let r=L.filter(x=>(!c||x[0]===c)&&(!f||x[1]===f)&&(!q||(x[3]+' '+x[4]+' '+x[5]+' '+x[1]).toLowerCase().includes(q)));
+  r.sort((a,b)=>lS.value==='az'?a[3].localeCompare(b[3]):lS.value==='old'?a[2]-b[2]:b[2]-a[2]);
+  lib.innerHTML=r.map(x=>{ const ct=CATS.find(k=>k[0]===x[0]); const open=x[6]?`<a class="o" href="${esc(x[6])}" ${x[6].startsWith('http')?'target="_blank" rel="noopener"':'download'}>${fa()?'باز کردن':'Open'} ↗</a>`:'';
+    return `<li><div class="tw"><div class="k"><i>${esc(fa()?ct[3]:ct[2])}</i><i>${esc(x[1])}</i><i class="y">${x[2]}</i></div><h4>${esc(x[3])}</h4><p>${esc(x[4])}</p><p>${esc(x[5])}</p></div>${open}</li>`; }).join('');
+  n.textContent=fa()?`${r.length} مورد از ${L.length}`:`${r.length} of ${L.length} resources`;
+  cats.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c)); }
+window.__libRender=render;
+[lQ,lC,lF,lS].forEach(e=>e.addEventListener('input',render));
+const toLib=()=>document.querySelector('#resources .lbar').scrollIntoView({behavior:'smooth',block:'start'});
+const pick=c=>{ lC.value=lC.value===c?'':c; render(); toLib(); };
+cats.addEventListener('click',e=>{ const b=e.target.closest('.cat'); if(b) pick(b.dataset.cat); });
+document.querySelectorAll('#resources .fc').forEach(b=>b.addEventListener('click',()=>{ lC.value=''; pick(b.dataset.cat); }));
+document.getElementById('rAll').addEventListener('click',()=>{ lC.value='';lF.value='';lQ.value=''; render(); toLib(); });
+document.getElementById('rForm').addEventListener('submit',e=>{ e.preventDefault(); lQ.value=document.getElementById('rQ').value; lC.value=''; render(); toLib(); });
+document.querySelectorAll('#resources .topics button').forEach(b=>b.addEventListener('click',()=>{ document.getElementById('rQ').value=b.dataset.q; lQ.value=b.dataset.q; lC.value=''; render(); toLib(); }));
+const vG=document.getElementById('vG'), vL=document.getElementById('vL');
+vG.onclick=()=>{ lib.classList.remove('list'); vG.setAttribute('aria-pressed',true); vL.setAttribute('aria-pressed',false); };
+vL.onclick=()=>{ lib.classList.add('list'); vL.setAttribute('aria-pressed',true); vG.setAttribute('aria-pressed',false); };
+render();
 }
 </script>
 </body>
